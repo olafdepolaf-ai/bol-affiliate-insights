@@ -4,7 +4,7 @@ Laatst bijgewerkt: 3 december 2026. Dit bestand beschrijft de code in deze repo;
 
 ## Huidige status
 
-- Actieve plugin: TB Money Manager 0.3.7 in `tb-money-manager/`; release-tag `tbmm-v0.3.7`.
+- Actieve plugin: TB Money Manager 0.3.7 in `tb-money-manager/`; release-tag `tbmm-v0.3.7`. Het nieuwe tweestapsreleasescript wordt vanaf de volgende versie gebruikt.
 - Aanwezig in code: Bol.com-rapportage en linkgenerator, TradeTracker-rapportage en productfeed, Awin-dashboard en instellingen, Google Search Console/AdSense via Site Kit, en ThirstyAffiliates-linkscans.
 - De oude zelfstandige Bol-plugin staat onder `archief/bol-affiliate-insights/` en maakt geen deel uit van de TB Money Manager-releasezip. Zie het README-bestand daar.
 - Statische compatibiliteitscontrole: WordPress 7.1.5 is de huidige stabiele versie op de datum hierboven; 7.2 is nog een release candidate. Een volledige runtimecontrole op 7.1.5 en 7.2 is nog niet uitgevoerd.
@@ -14,7 +14,7 @@ Laatst bijgewerkt: 3 december 2026. Dit bestand beschrijft de code in deze repo;
 1. **Draaitest op een actuele WordPress-installatie.** Controleer activatie, database-upgrade, alle admin-tabs, AJAX-acties, CSV-export en GitHub-updatecontrole. Test met de werkelijk gebruikte PHP-versie en geïnstalleerde plugins. Leg de uitkomst en versies hier vast.
 2. **Site Kit-koppeling toetsen.** `SiteKitBridge.php` gebruikt interne Site Kit-klassen en `get_data()`; dit is de meest breukgevoelige afhankelijkheid. De constructor en gebruikte methoden bestaan nog in de nagekeken Site Kit-bron, maar de resultaten moeten op de geïnstalleerde versie worden getest.
 3. **Externe plugindata toetsen.** Controleer of ThirstyAffiliates nog `thirstylink` en `_ta_destination_url` gebruikt en of de Redirection-404-tabel en kolommen overeenkomen met de geïnstalleerde versie. De lokale Site Kit-kopie is versie 1.179.0 en kan verouderd zijn.
-4. **Releaseproces verbeteren.** `release.sh` commit en pusht direct naar `main` en neemt een zip op in Git. Maak build en publicatie gescheiden stappen voordat meerdere ontwikkelaars releases uitbrengen.
+4. **Back-up bij host verifiëren.** Controleer in Hetzner of automatische back-ups van de volledige WordPress-database actief zijn, hoe lang ze worden bewaard en of herstel van een afzonderlijke database mogelijk is. Meet de omvang via het hostingpaneel of `wp db size --tables` als WP-CLI beschikbaar is. Er is geen live database gekoppeld aan deze repo, dus omvang en dekking zijn nog onbekend.
 
 ## Veiligheid en robuustheid
 

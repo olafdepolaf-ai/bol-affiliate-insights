@@ -8,7 +8,7 @@ Een WordPress-plugin voor [tuinenbalkon.nl](https://www.tuinenbalkon.nl) die aff
 - **Status:** versie 0.3.7 bevat de veiligheids- en robuustheidsverbeteringen van 3 december 2026. De code is statisch nagekeken tegen WordPress 7.1.5; een draaitest op een WordPress-installatie ontbreekt nog. WordPress 7.2 is op die datum een release candidate.
 - **Vereisten:** PHP 8.0 of nieuwer (de plugin gebruikt union types en `mixed`). De exacte WordPress-minimumversie is niet vastgesteld; test de plugin op de WordPress-versie die op de site draait.
 - **Open werk:** zie [ROADMAP.md](ROADMAP.md). Daar staat ook wat nog gevalideerd moet worden.
-- **Werkwijze voor bijdragers en AI-assistenten:** zie [AGENTS.md](AGENTS.md). Maak een branch en een pull request; voer geen release uit vanuit een werkbranch.
+- **Werkwijze voor bijdragers en AI-assistenten:** zie [AGENTS.md](AGENTS.md). Olaf en Mathieu werken ieder op een eigen branch, maken een pull request naar `main` en mogen hun eigen PR mergen. Een review is optioneel.
 - **Lokale context voor Mathieu:** vraag de repo-beheerder bij de start om `tools/MATHIEU-OVERDRACHT.md` en de benodigde losse tools. Die bestanden zijn bewust genegeerd en staan niet op GitHub.
 - **Bronnen:** credentials horen in WordPress-instellingen, niet in Git. `sitekit plugin/` is een lokale, genegeerde referentiekopie en hoort niet bij de plugin of release.
 
@@ -57,7 +57,7 @@ Een WordPress-plugin voor [tuinenbalkon.nl](https://www.tuinenbalkon.nl) die aff
 ```
 tb-money-manager/               # Plugin (actief in WordPress)
   tb-money-manager.php          # Entry point, autoloader, constanten
-  release.sh                    # Versie bumpen + GitHub Release
+  release.sh                    # Release voorbereiden + publiceren
   assets/
     bol-admin-settings.js
     tbmm-admin.css
@@ -128,16 +128,33 @@ Handmatige installatie:
 3. Activeer de plugin
 4. Ga naar **TB Money Manager → Instellingen** voor API-credentials
 
-### Nieuwe release uitbrengen
+### Samenwerken en een release uitbrengen
+
+Maak voor elke wijziging een eigen branch, push die naar GitHub en open een pull request naar `main`. Beschrijf kort wat er veranderde en hoe het is gecontroleerd. De maker mag de PR zelf mergen; een goedkeuring door de ander is niet vereist. Push geen gewone wijzigingen rechtstreeks naar `main`. Beiden mogen een WordPress-release verzorgen; stem af wie dat voor een versie doet.
+
+Bereid de release op een schone werkbranch voor:
 
 ```bash
-cd tb-money-manager
-bash release.sh [patch|minor|major]
+bash tb-money-manager/release.sh prepare patch
 ```
 
-Bumpt de versie, bouwt `tb-money-manager.zip`, commit + tag + GitHub Release. Alleen een commit of push naar `main` levert nog geen WordPress-update op.
+Het script verhoogt de pluginversie en bouwt `tb-money-manager.zip` uit door Git gevolgde pluginbestanden. Commit de gewijzigde pluginheader en zip op je branch, maak een PR en merge die na controle.
 
-Dit script pusht direct naar `main`; gebruik het pas wanneer een wijziging is beoordeeld en klaar is om te publiceren. Gewone wijzigingen gaan via een branch en pull request.
+Haal daarna de nieuwste `main` op en publiceer vanaf een schone werkboom:
+
+```bash
+git switch main
+git pull --ff-only origin main
+bash tb-money-manager/release.sh publish
+```
+
+Dit maakt de GitHub-tag en Release met de zip als downloadbestand. Vervolgens kan WordPress de update ophalen. Een merge op `main` alleen levert nog geen WordPress-update op. Controleer vóór een ingrijpende update of de bestaande back-up van de volledige WordPress-database herstelbaar is; Git herstelt die database niet.
+
+## Databaseback-ups
+
+TB Money Manager maakt drie eigen tabellen aan: `tbmm_awin_cache`, `tbmm_scan_cache` en `tbmm_unmanaged_links`. Daarin staan vooral opnieuw op te bouwen API-cache en scanresultaten. Credentials staan in WordPress-opties en affiliate-links in de WordPress-tabellen van ThirstyAffiliates. Een aparte dagelijkse kopie van alleen de drie TB Money Manager-tabellen zou daarom geen bruikbare herstelkopie van de relevante gegevens zijn. Bewaar een back-up ook niet in dezelfde database: bij databaseverlies verdwijnt die mee.
+
+Controleer eerst de bestaande back-ups bij Hetzner. Als die geen geschikte databaseback-up bieden, is een dagelijkse back-up van de **volledige WordPress-database** met 14 dagen bewaartermijn een zinvol uitgangspunt. Een extra wekelijkse kopie is vooral nuttig als die langer, bijvoorbeeld vier weken, wordt bewaard. Sla de kopieën buiten de database op, beperk de toegang en probeer een herstel op een testomgeving. De werkelijke databaseomvang is vanuit deze codebase niet te zien; meet die via de host of met `wp db size --tables` als WP-CLI beschikbaar is. [WordPress beschrijft back-ups en herstel](https://developer.wordpress.org/advanced-administration/security/backup/).
 
 ## Controle vóór een release
 
