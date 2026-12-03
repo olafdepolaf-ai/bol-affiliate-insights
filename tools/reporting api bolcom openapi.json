@@ -1,0 +1,551 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Reporting API",
+    "description": "Affiliate reports API for:\n  - Promotions \n  - Orders \n  - Commissions",
+    "version": "2.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.bol.com/marketing/affiliate/reports/v2"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/promotion-report": {
+      "get": {
+        "tags": [
+          "AffiliateReportingV2"
+        ],
+        "description": "Get promotions report",
+        "operationId": "getPromotionsReport",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "example": "2022-12-31",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "example": "2022-12-31",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromotionReportResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/order-report": {
+      "get": {
+        "tags": [
+          "AffiliateReportingV2"
+        ],
+        "description": "Get orders report",
+        "operationId": "getOrdersReport",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "example": "2022-10-10",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "example": "2022-10-10",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderReportResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/commission-report": {
+      "get": {
+        "tags": [
+          "AffiliateReportingV2"
+        ],
+        "description": "Get commissions report for a given affiliate",
+        "operationId": "getCommissionsReport",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "example": "2022-10-10",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "example": "2022-10-10",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommissionReportResponseV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerErrorResponse"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearerAuth",
+        "bearerFormat": "JWT"
+      }
+    },
+    "responses": {
+      "BadRequestResponse": {
+        "description": "Bad request",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "ForbiddenResponse": {
+        "description": "Forbidden",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "InternalServerErrorResponse": {
+        "description": "Internal server error",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "PromotionReportResponseV2": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PromotionV2"
+            }
+          }
+        }
+      },
+      "OrderReportResponseV2": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemV2"
+            }
+          }
+        }
+      },
+      "CommissionReportResponseV2": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommissionV2"
+            }
+          }
+        }
+      },
+      "PromotionV2": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "siteCode": {
+            "type": "string"
+          },
+          "frameType": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subId": {
+            "type": "string"
+          },
+          "clicks": {
+            "type": "integer"
+          },
+          "impressions": {
+            "type": "integer"
+          },
+          "clickThroughRate": {
+            "type": "number"
+          },
+          "commission": {
+            "type": "number"
+          },
+          "earningsPerClick": {
+            "type": "number"
+          },
+          "earningsPerMille": {
+            "type": "number"
+          },
+          "orders": {
+            "type": "integer"
+          },
+          "conversion": {
+            "type": "number"
+          },
+          "revenueExclVat": {
+            "type": "number"
+          },
+          "revenueInclVat": {
+            "type": "number"
+          },
+          "averageOrderValue": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "siteName",
+          "siteCode",
+          "clicks",
+          "impressions",
+          "clickThroughRate",
+          "commission",
+          "earningsPerClick",
+          "earningsPerMille",
+          "orders",
+          "conversion",
+          "revenueExclVat",
+          "revenueInclVat",
+          "averageOrderValue"
+        ]
+      },
+      "OrderItemV2": {
+        "type": "object",
+        "properties": {
+          "orderDate": {
+            "type": "string"
+          },
+          "orderDateTime": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "orderItemId": {
+            "type": "string"
+          },
+          "productTitle": {
+            "type": "string"
+          },
+          "productId": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "chunkName": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "siteCode": {
+            "type": "string"
+          },
+          "frameType": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subId": {
+            "type": "string"
+          },
+          "priceExclVat": {
+            "type": "number"
+          },
+          "priceInclVat": {
+            "type": "number"
+          },
+          "commissionPercentage": {
+            "type": "number"
+          },
+          "commission": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFinal": {
+            "type": "boolean"
+          },
+          "approvedForPayment": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "orderDate",
+          "orderDateTime",
+          "orderId",
+          "orderItemId",
+          "productTitle",
+          "productId",
+          "quantity",
+          "siteName",
+          "siteCode",
+          "priceExclVat",
+          "priceInclVat",
+          "commissionPercentage",
+          "commission",
+          "status",
+          "statusFinal",
+          "approvedForPayment"
+        ]
+      },
+      "CommissionV2": {
+        "type": "object",
+        "properties": {
+          "orderDate": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "siteCode": {
+            "type": "string"
+          },
+          "frameType": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subId": {
+            "type": "string"
+          },
+          "commissionPercentage": {
+            "type": "number"
+          },
+          "commissionOriginal": {
+            "type": "number"
+          },
+          "commissionApproved": {
+            "type": "number"
+          },
+          "commissionOpen": {
+            "type": "number"
+          },
+          "revenueOriginalExclVat": {
+            "type": "number"
+          },
+          "revenueOriginalInclVat": {
+            "type": "number"
+          },
+          "revenueApprovedExclVat": {
+            "type": "number"
+          },
+          "revenueApprovedInclVat": {
+            "type": "number"
+          },
+          "revenueOpenExclVat": {
+            "type": "number"
+          },
+          "revenueOpenInclVat": {
+            "type": "number"
+          },
+          "quantityPayable": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "orderDate",
+          "siteName",
+          "siteCode",
+          "commissionPercentage",
+          "commissionOriginal",
+          "commissionApproved",
+          "commissionOpen",
+          "revenueOriginalExclVat",
+          "revenueOriginalInclVat",
+          "revenueApprovedExclVat",
+          "revenueApprovedInclVat",
+          "revenueOpenExclVat",
+          "revenueOpenInclVat",
+          "quantityPayable"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "violations": {
+            "$ref": "#/components/schemas/ArrayOfViolations"
+          }
+        }
+      },
+      "ArrayOfViolations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Violation"
+        }
+      },
+      "Violation": {
+        "type": "object",
+        "required": [
+          "name",
+          "reason"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

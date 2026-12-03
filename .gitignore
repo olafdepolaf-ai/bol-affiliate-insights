@@ -1,7 +1,6 @@
 # Build output
 dist/
 *.zip
-!tools/*.zip
 
 # Lokale AI-assistentbestanden — niet committen
 CLAUDE.md

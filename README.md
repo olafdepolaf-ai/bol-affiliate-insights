@@ -109,6 +109,9 @@ tb-money-manager/               # Plugin (actief in WordPress)
 
 tools/                          # Losse hulpscripts
   bol-search-url-migrator/
+  fonq-sales-report.php
+  bol-link-generator-logic.md
+  *.json                       # Bol API-schema's als referentie
   README.md
 
 archief/bol-affiliate-insights/ # Oude standalone plugin (archief)

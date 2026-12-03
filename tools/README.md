@@ -1,6 +1,17 @@
 # tools/
 
-Éénmalige migratiescripts en hulpprogramma's voor tuinenbalkon.nl.
+Eenmalige migratiescripts, hulpprogramma's en referentiebestanden voor tuinenbalkon.nl. De **bronbestanden in deze map staan op GitHub**, zodat andere ontwikkelaars ze ook hebben. Gegenereerde zipbestanden en `secrets.local` blijven lokaal. De tools maken geen deel uit van de `tb-money-manager.zip` WordPress-release.
+
+## Overzicht
+
+| Bestand | Gebruik |
+|---|---|
+| `bol-search-url-migrator/bol-search-url-migrator.php` | Tijdelijke WordPress-plugin voor de oude Bol-zoek-URLs; bouw de zip lokaal. |
+| `fonq-sales-report.php` | Los PHP-CLI-rapport voor FONQ/Vonk via TradeTracker SOAP; vereist PHP met SOAP-extensie en eigen API-gegevens. |
+| `bol-link-generator-logic.md` | Historische analyse en voorbeeldcode voor Bol-affiliate-links; de actuele implementatie staat in `tb-money-manager/`. |
+| `marketing API catalogus bolcom openapi.json` en `reporting api bolcom openapi.json` | Lokale kopieën van Bol API-schema's voor ontwikkelreferentie. Controleer actuele endpoints bij Bol voordat je code aanpast. |
+
+Voer geen toegangssleutels of exports aan Git toe. `secrets.local` is genegeerd en wordt niet met Mathieu gedeeld; iedereen vult eigen testgegevens lokaal of in WordPress in.
 
 ---
 
