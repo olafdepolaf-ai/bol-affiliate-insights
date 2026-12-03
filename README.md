@@ -107,11 +107,7 @@ tb-money-manager/               # Plugin (actief in WordPress)
     Google/
       SiteKitBridge.php
 
-tools/                          # Losse hulpscripts
-  bol-search-url-migrator/
-  fonq-sales-report.php
-  bol-link-generator-logic.md
-  *.json                       # Bol API-schema's als referentie
+tools/                          # Alleen een notitie; lokale tools staan niet in de publieke repo
   README.md
 
 archief/bol-affiliate-insights/ # Oude standalone plugin (archief)

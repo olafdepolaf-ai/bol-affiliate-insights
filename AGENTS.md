@@ -4,7 +4,7 @@ Dit bestand is het startpunt voor iedere ontwikkelaar en AI-assistent. Lees ook 
 
 ## Scope en codekaart
 
-- Werk voor de actieve plugin in `tb-money-manager/`. `archief/bol-affiliate-insights/` is oude, zelfstandige code. `tools/` bevat losse hulpscripts.
+- Werk voor de actieve plugin in `tb-money-manager/`. `archief/bol-affiliate-insights/` is oude, zelfstandige code. `tools/` bevat in de publieke repo alleen een notitie; de lokale hulpscripts worden niet gedeeld.
 - `tb-money-manager.php` laadt de plugin. `src/Plugin.php` registreert de services en adminonderdelen. `src/Admin/` bevat de UI en AJAX-handlers.
 - `src/Service/` bevat TradeTracker, Awin en de linkscanners. `src/Bol/` bevat Bol.com-API, rapporten en instellingen. `src/Google/SiteKitBridge.php` kapselt het gebruik van interne Site Kit-klassen af.
 - `src/UpdateChecker.php` en `release.sh` zijn gekoppeld aan GitHub Releases. Het releasescript commit en pusht direct naar `main`; voer het niet uit tijdens gewone ontwikkeling.

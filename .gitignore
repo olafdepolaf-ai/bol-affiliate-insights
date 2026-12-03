@@ -1,6 +1,8 @@
 # Build output
 dist/
 *.zip
+tools/*
+!tools/README.md
 
 # Lokale AI-assistentbestanden — niet committen
 CLAUDE.md
