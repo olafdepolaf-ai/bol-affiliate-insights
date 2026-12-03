@@ -20,7 +20,7 @@ class AwinTab {
 
 	public function render(): void {
 		$base_url = admin_url( 'admin.php?page=tb-money-manager&tab=awin' );
-		$subtab   = isset( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'dashboard';
+		$subtab   = isset( $_GET['subtab'] ) && is_string( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'dashboard';
 
 		$subtabs = [
 			'dashboard' => __( 'Dashboard', 'tbmm' ),

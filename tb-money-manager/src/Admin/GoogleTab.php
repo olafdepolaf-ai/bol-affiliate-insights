@@ -18,8 +18,8 @@ class GoogleTab {
 
 	public function handle_clear_cache(): void {
 		check_admin_referer( 'tbmm_google_clear_cache' );
-		$subtab     = sanitize_key( $_GET['subtab'] ?? '' );
-		$gsc_period = sanitize_key( $_GET['gsc_period'] ?? '' );
+		$subtab     = isset( $_GET['subtab'] ) && is_string( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : '';
+		$gsc_period = isset( $_GET['gsc_period'] ) && is_string( $_GET['gsc_period'] ) ? sanitize_key( $_GET['gsc_period'] ) : '';
 		if ( $subtab === 'adsense' ) {
 			$this->bridge->clear_adsense_cache();
 		} elseif ( $subtab === 'search_console' || $subtab === 'kansen' ) {
@@ -37,7 +37,7 @@ class GoogleTab {
 
 	public function render(): void {
 		$base_url = admin_url( 'admin.php?page=tb-money-manager&tab=google' );
-		$subtab   = sanitize_key( $_GET['subtab'] ?? 'search_console' );
+		$subtab   = isset( $_GET['subtab'] ) && is_string( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'search_console';
 
 		$subtabs = array(
 			'search_console' => __( 'Search Console', 'tbmm' ),
@@ -119,7 +119,7 @@ class GoogleTab {
 			'last_12_months' => array( 'start' => gmdate( 'Y-m-d', strtotime( '-12 months' ) ), 'end' => $end, 'label' => __( 'Laatste 12 maanden', 'tbmm' ) ),
 		);
 
-		$selected_period = sanitize_key( $_GET['gsc_period'] ?? 'last_30_days' );
+		$selected_period = isset( $_GET['gsc_period'] ) && is_string( $_GET['gsc_period'] ) ? sanitize_key( $_GET['gsc_period'] ) : 'last_30_days';
 		if ( ! isset( $periods[ $selected_period ] ) ) {
 			$selected_period = 'last_30_days';
 		}
@@ -340,7 +340,7 @@ class GoogleTab {
 			'last_12_months' => array( 'start' => gmdate( 'Y-m-d', strtotime( '-12 months' ) ), 'end' => $end, 'label' => __( 'Laatste 12 maanden', 'tbmm' ) ),
 		);
 
-		$selected_period = sanitize_key( $_GET['gsc_period'] ?? 'last_30_days' );
+		$selected_period = isset( $_GET['gsc_period'] ) && is_string( $_GET['gsc_period'] ) ? sanitize_key( $_GET['gsc_period'] ) : 'last_30_days';
 		if ( ! isset( $periods[ $selected_period ] ) ) {
 			$selected_period = 'last_30_days';
 		}

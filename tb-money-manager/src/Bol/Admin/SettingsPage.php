@@ -893,7 +893,7 @@ class SettingsPage {
 				function cleanBolUrl( rawUrl ) {
 					try {
 						var url = new URL( rawUrl );
-						if ( ! url.hostname.includes( 'bol.com' ) ) return null;
+						if ( url.protocol !== 'https:' || ! ( url.hostname === 'bol.com' || url.hostname.endsWith( '.bol.com' ) ) ) return null;
 						url.hostname = 'www.bol.com';
 						var path = url.pathname;
 						if ( path !== '/' && ! path.endsWith( '/' ) ) path += '/';
@@ -967,9 +967,14 @@ class SettingsPage {
 					var output;
 
 					if ( type === 'html' ) {
-						output = '<a href="' + affUrl + '">' + anchor + '</a>';
-						document.getElementById( 'lg-preview-link' ).innerHTML =
-							'<a href="' + affUrl + '" target="_blank" rel="noopener noreferrer">' + anchor + '</a>';
+						var link = document.createElement( 'a' );
+						link.href = affUrl;
+						link.textContent = anchor;
+						output = link.outerHTML;
+						link.target = '_blank';
+						link.rel = 'noopener noreferrer';
+						var preview = document.getElementById( 'lg-preview-link' );
+						preview.replaceChildren( link );
 						document.getElementById( 'lg-preview' ).style.display = '';
 					} else {
 						output = affUrl;

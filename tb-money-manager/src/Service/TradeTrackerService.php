@@ -79,6 +79,8 @@ class TradeTrackerService {
 				'compression' => SOAP_COMPRESSION_ACCEPT | SOAP_COMPRESSION_GZIP,
 				'cache_wsdl'  => WSDL_CACHE_BOTH,
 				'trace'       => false,
+				'connection_timeout' => 10,
+				'stream_context' => stream_context_create( [ 'http' => [ 'timeout' => 15 ] ] ),
 			] );
 
 			// authenticate() returns void — throws SoapFault on failure
@@ -168,12 +170,23 @@ class TradeTrackerService {
 		$current_year  = (int) gmdate( 'Y' );
 		$current_month = (int) gmdate( 'n' );
 		$max_month     = ( $year === $current_year ) ? $current_month : 12;
+		$started_at    = microtime( true );
+		$ttl           = ( $year < $current_year ) ? self::TTL_REPORT_PAST : self::TTL_REPORT;
 
 		$months = [];
 		for ( $m = 1; $m <= 12; $m++ ) {
 			if ( $m > $max_month ) {
 				$months[ $m ] = null;
 				continue;
+			}
+			$month_key = 'report_month_' . md5( $site_id . '_' . $year . '_' . $m );
+			$cached_month = $this->cache_get( $month_key );
+			if ( is_array( $cached_month ) && array_key_exists( 'value', $cached_month ) ) {
+				$months[ $m ] = $cached_month['value'];
+				continue;
+			}
+			if ( microtime( true ) - $started_at > 20 ) {
+				return new \WP_Error( 'soap_batch_pending', __( 'TradeTracker-rapport wordt per maand opgeslagen. Vernieuw de pagina om de resterende maanden op te halen.', 'tbmm' ) );
 			}
 
 			$days_in_month = (int) gmdate( 't', mktime( 0, 0, 0, $m, 1, $year ) );
@@ -183,12 +196,12 @@ class TradeTrackerService {
 
 			try {
 				$months[ $m ] = $client->getReportAffiliateSite( $site_id, $filter );
+				$this->cache_set( $month_key, [ 'value' => $months[ $m ] ], $ttl );
 			} catch ( \Exception $e ) {
-				$months[ $m ] = null;
+				return new \WP_Error( 'soap_error', $e->getMessage() );
 			}
 		}
 
-		$ttl = ( $year < $current_year ) ? self::TTL_REPORT_PAST : self::TTL_REPORT;
 		$this->cache_set( $cache_key, $months, $ttl );
 		set_transient( self::CACHE_PREFIX . 'report_fetched_at_' . md5( $site_id . '_' . $year ), time(), $ttl );
 
@@ -203,6 +216,9 @@ class TradeTrackerService {
 	public function clear_report_cache( string $site_id, int $year ): void {
 		$hash = md5( $site_id . '_' . $year );
 		$this->cache_delete( 'year_' . $hash );
+		for ( $m = 1; $m <= 12; $m++ ) {
+			$this->cache_delete( 'report_month_' . md5( $site_id . '_' . $year . '_' . $m ) );
+		}
 		delete_transient( self::CACHE_PREFIX . 'report_fetched_at_' . $hash );
 	}
 

@@ -35,21 +35,28 @@ class ScanCacheService {
 		];
 	}
 
-	public function save( string $scan_key, array $results ): string {
+	public function save( string $scan_key, array $results ): string|\WP_Error {
 		global $wpdb;
 
 		$table      = $wpdb->prefix . self::TABLE;
 		$scanned_at = current_time( 'mysql' );
+		$json       = wp_json_encode( $results );
+		if ( false === $json ) {
+			return new \WP_Error( 'scan_cache_encode_error', __( 'Scanresultaten konden niet worden gecodeerd.', 'tbmm' ) );
+		}
 
-		$wpdb->replace(
+		$saved = $wpdb->replace(
 			$table,
 			[
 				'scan_key'    => $scan_key,
 				'scanned_at'  => $scanned_at,
-				'result_json' => wp_json_encode( $results ),
+				'result_json' => $json,
 			],
 			[ '%s', '%s', '%s' ]
 		);
+		if ( false === $saved ) {
+			return new \WP_Error( 'scan_cache_error', __( 'Scanresultaten konden niet worden opgeslagen.', 'tbmm' ) );
+		}
 
 		return $scanned_at;
 	}

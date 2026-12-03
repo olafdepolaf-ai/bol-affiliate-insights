@@ -140,8 +140,9 @@ class DashboardSubtab {
 		foreach ( $transactions as $tx ) {
 			$t     = (object) $tx;
 			$date  = $t->transactionDate ?? $t->date ?? '';
-			$month = $date ? (int) gmdate( 'n', strtotime( $date ) ) : 0;
-			if ( $month < 1 || $month > 12 ) continue;
+			$timestamp = $date ? strtotime( $date ) : false;
+			$month     = false !== $timestamp ? (int) gmdate( 'n', $timestamp ) : 0;
+			if ( ! isset( $by_month[ $month ] ) ) continue;
 			$by_month[ $month ]['commission'] += (float) ( $t->commissionAmount ?? $t->commission ?? 0 );
 			$by_month[ $month ]['sale']       += (float) ( $t->saleAmount ?? 0 );
 			$by_month[ $month ]['count']++;

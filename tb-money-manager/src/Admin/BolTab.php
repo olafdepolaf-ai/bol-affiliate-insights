@@ -37,7 +37,7 @@ class BolTab {
 
 	public function render(): void {
 		$base_url = admin_url( 'admin.php?page=tb-money-manager&tab=bol' );
-		$subtab   = isset( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'dashboard';
+		$subtab   = isset( $_GET['subtab'] ) && is_string( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'dashboard';
 
 		$left_subtabs = array(
 			'dashboard'          => __( 'Dashboard', 'tbmm' ),

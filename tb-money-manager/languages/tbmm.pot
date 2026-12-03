@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TB Money Manager\n"
+"Project-Id-Version: TB Money Manager 0.3.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-21 17:04+0200\n"
+"POT-Creation-Date: 2026-12-03 11:14+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,183 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: src/Admin/BolTab.php:43
+#: src/Admin/AjaxHandlerService.php:98
+msgid "Te veel scanresultaten voor één verzoek."
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:17
+msgid "Vul eerst de API-token en Publisher ID in via het tabblad Instellingen."
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:40
+#: src/Admin/TradeTracker/KliksSubtab.php:41
+#: src/Admin/TradeTracker/RapportSubtab.php:59
+#: src/Admin/TradeTracker/SalesSubtab.php:38
+msgid "Jaar:"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:52
+msgid "Data opnieuw ophalen"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:55
+msgid "Vervangt gecachede data voor dit jaar (inclusief verleden maanden)."
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:64 src/Admin/GoogleTab.php:156
+#: src/Admin/GoogleTab.php:379 src/Admin/TATab.php:338 src/Admin/TATab.php:746
+#: src/Admin/TATab.php:765 src/Admin/TradeTracker/KliksSubtab.php:54
+#: src/Admin/TradeTracker/RapportSubtab.php:77
+#: src/Admin/TradeTracker/SalesSubtab.php:108
+msgid "Fout:"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:95 src/Admin/Awin/DashboardSubtab.php:244
+msgid "Goedgekeurd"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:96 src/Admin/Awin/DashboardSubtab.php:245
+#: src/Admin/TradeTracker/SalesSubtab.php:141
+msgid "In behandeling"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:97 src/Admin/Awin/DashboardSubtab.php:246
+#: src/Admin/TradeTracker/SalesSubtab.php:142
+msgid "Afgekeurd"
+msgstr ""
+
+#. translators: %d = number of transactions
+#: src/Admin/Awin/DashboardSubtab.php:107
+#, php-format
+msgid "%d transacties"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:112
+#: src/Admin/TradeTracker/SalesSubtab.php:160
+msgid "totaal"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:164 src/Bol/Admin/SettingsPage.php:201
+msgid "Metriek:"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:166
+#: src/Admin/Awin/DashboardSubtab.php:179
+msgid "Commissie (€)"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:167
+#: src/Admin/Awin/DashboardSubtab.php:180
+msgid "Omzet (€)"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:168
+#: src/Admin/Awin/DashboardSubtab.php:181
+msgid "Transacties"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:231
+msgid "Geen transacties gevonden voor dit jaar."
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:253
+#: src/Admin/TradeTracker/KliksSubtab.php:114
+msgid "Datum"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:254
+#: src/Admin/TradeTracker/KliksSubtab.php:115
+#: src/Admin/TradeTracker/SalesSubtab.php:181
+#: src/Admin/TradeTracker/SettingsSubtab.php:90
+#: src/Admin/TradeTracker/SettingsSubtab.php:133
+msgid "ID"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:255
+msgid "Adverteerder"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:256
+#: src/Admin/TradeTracker/KliksSubtab.php:117
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:73
+#: src/Admin/TradeTracker/RapportSubtab.php:213
+#: src/Admin/TradeTracker/SalesSubtab.php:183
+msgid "Referentie"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:257 src/Admin/TATab.php:558
+#: src/Admin/TradeTracker/SalesSubtab.php:185
+#: src/Admin/TradeTracker/SettingsSubtab.php:94
+#: src/Admin/TradeTracker/SettingsSubtab.php:137
+#: src/Bol/Admin/SettingsPage.php:696
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:258
+msgid "Orderbedr"
+msgstr ""
+
+#: src/Admin/Awin/DashboardSubtab.php:259
+#: src/Admin/TradeTracker/SalesSubtab.php:187
+#: src/Bol/Admin/SettingsPage.php:178 src/Bol/Admin/SettingsPage.php:206
+msgid "Commissie"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:23
+#: src/Admin/TradeTracker/SettingsSubtab.php:22
+msgid "Instellingen opgeslagen en cache gewist."
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:40
+msgid "API-token"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:45
+msgid "Te vinden via Awin → rechtsboven menu → API Credentials."
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:49 src/Admin/Awin/SettingsSubtab.php:107
+msgid "Publisher ID"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:57
+#: src/Admin/TradeTracker/SettingsSubtab.php:54
+msgid "Opslaan"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:59 src/Bol/Admin/SettingsPage.php:1055
+#: src/Bol/Admin/SettingsPage.php:1061
+msgid "Verbinding testen"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:64
+msgid "Vul de API-token en Publisher ID in om verbinding te maken."
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:76
+#: src/Admin/TradeTracker/SettingsSubtab.php:67
+#: src/Admin/TradeTracker/SettingsSubtab.php:75
+msgid "Verbindingsfout:"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:94
+msgid ""
+"Verbinding nog niet getest. Klik op \"Verbinding testen\" om te controleren."
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:104
+msgid "Verbinding actief"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:111
+msgid "Programmes"
+msgstr ""
+
+#: src/Admin/Awin/SettingsSubtab.php:115
+msgid "Gecontroleerd op"
+msgstr ""
+
+#: src/Admin/AwinTab.php:26 src/Admin/BolTab.php:43
 msgid "Dashboard"
 msgstr ""
 
@@ -48,197 +224,266 @@ msgstr ""
 msgid "Affiliate links"
 msgstr ""
 
-#: src/Admin/BolTab.php:50 src/Admin/TradeTrackerTab.php:63
+#: src/Admin/BolTab.php:50 src/Admin/TradeTrackerTab.php:81
 msgid "Linkgenerator"
 msgstr ""
 
-#: src/Admin/BolTab.php:71 src/Admin/ScanPage.php:43
-#: src/Admin/TradeTrackerTab.php:86 src/Bol/Admin/SettingsPage.php:67
-msgid "Instellingen"
-msgstr ""
-
-#: src/Admin/DashboardWidget.php:279
+#: src/Admin/DashboardWidget.php:281
 msgid "order"
 msgid_plural "orders"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/DashboardWidget.php:294
+#: src/Admin/DashboardWidget.php:296
 msgid "sale"
 msgid_plural "sales"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/GoogleTab.php:40
+#: src/Admin/GoogleTab.php:43
 msgid "Search Console"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:41
+#: src/Admin/GoogleTab.php:44
 msgid "AdSense"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:47 src/Admin/TradeTrackerTab.php:122
+#: src/Admin/GoogleTab.php:45
+msgid "Kansen"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:51 src/Admin/TradeTracker/SettingsSubtab.php:27
 msgid "Cache gewist."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:53
+#: src/Admin/GoogleTab.php:57
 msgid "Google Site Kit is niet actief."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:57
+#: src/Admin/GoogleTab.php:61
 #, php-format
 msgid "Installeer en activeer de %s om Google-data te tonen."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:58
+#: src/Admin/GoogleTab.php:62
 msgid "Google Site Kit plugin"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:92
+#: src/Admin/GoogleTab.php:100 src/Admin/GoogleTab.php:324
 msgid "Search Console is niet verbonden in Site Kit."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:95
+#. translators: %s = link to Site Kit dashboard
+#: src/Admin/GoogleTab.php:103 src/Admin/GoogleTab.php:327
 #, php-format
 msgid "Ga naar %s en activeer de Search Console module."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:96 src/Admin/GoogleTab.php:204
+#: src/Admin/GoogleTab.php:104 src/Admin/GoogleTab.php:212
+#: src/Admin/GoogleTab.php:328
 msgid "Site Kit → Dashboard"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:107 src/Admin/GoogleTab.php:250
+#: src/Admin/GoogleTab.php:115 src/Admin/GoogleTab.php:258
 msgid "Gisteren"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:108 src/Admin/GoogleTab.php:262
-#: src/Bol/Admin/SettingsPage.php:118 src/Bol/Admin/SettingsPage.php:217
+#: src/Admin/GoogleTab.php:116 src/Admin/GoogleTab.php:270
+#: src/Admin/GoogleTab.php:337 src/Bol/Admin/SettingsPage.php:118
+#: src/Bol/Admin/SettingsPage.php:217
 msgid "Laatste 7 dagen"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:109 src/Bol/Admin/SettingsPage.php:120
-#: src/Bol/Admin/SettingsPage.php:216 src/Bol/Admin/SettingsPage.php:441
+#: src/Admin/GoogleTab.php:117 src/Admin/GoogleTab.php:338
+#: src/Bol/Admin/SettingsPage.php:120 src/Bol/Admin/SettingsPage.php:216
+#: src/Bol/Admin/SettingsPage.php:441
 msgid "Laatste 30 dagen"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:110 src/Bol/Admin/SettingsPage.php:122
+#: src/Admin/GoogleTab.php:118 src/Bol/Admin/SettingsPage.php:122
 #: src/Bol/Admin/SettingsPage.php:218
 msgid "Dit jaar"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:111
+#: src/Admin/GoogleTab.php:119 src/Admin/GoogleTab.php:340
 msgid "Laatste 12 maanden"
 msgstr ""
 
 #. translators: %s = period label (e.g. "Laatste 30 dagen")
-#: src/Admin/GoogleTab.php:130
+#: src/Admin/GoogleTab.php:138
 #, php-format
 msgid "Top pagina's — %s"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:133 src/Admin/GoogleTab.php:235
+#: src/Admin/GoogleTab.php:141 src/Admin/GoogleTab.php:243
+#: src/Admin/GoogleTab.php:375
 msgid "Cache wissen"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:148 src/Admin/TATab.php:378 src/Admin/TATab.php:824
-#: src/Admin/TATab.php:843 src/Admin/TradeTrackerTab.php:319
-#: src/Admin/TradeTrackerTab.php:597 src/Admin/TradeTrackerTab.php:1070
-msgid "Fout:"
-msgstr ""
-
-#: src/Admin/GoogleTab.php:150
+#: src/Admin/GoogleTab.php:158
 msgid ""
 "Geen data beschikbaar. Mogelijk heeft Search Console nog geen data voor deze "
 "periode."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:155
+#: src/Admin/GoogleTab.php:163 src/Admin/GoogleTab.php:411
 msgid "Pagina"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:156
+#: src/Admin/GoogleTab.php:164 src/Admin/GoogleTab.php:412
 msgid "Klikken"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:157
+#: src/Admin/GoogleTab.php:165 src/Admin/GoogleTab.php:413
 msgid "Vertoningen"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:158
+#: src/Admin/GoogleTab.php:166
 msgid "CTR"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:159
+#: src/Admin/GoogleTab.php:167 src/Admin/GoogleTab.php:414
 msgid "Positie"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:188
+#: src/Admin/GoogleTab.php:196
 msgid "Gecached voor 6 uur."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:200
+#: src/Admin/GoogleTab.php:208
 msgid "AdSense is niet verbonden in Site Kit."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:203
+#: src/Admin/GoogleTab.php:211
 #, php-format
 msgid "Ga naar %s en activeer de AdSense module."
 msgstr ""
 
-#: src/Admin/GoogleTab.php:214
+#: src/Admin/GoogleTab.php:222
 msgid "Fout bij ophalen AdSense data:"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:234
+#: src/Admin/GoogleTab.php:242
 msgid "Geschatte inkomsten"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:240 src/Bol/Admin/SettingsPage.php:116
+#: src/Admin/GoogleTab.php:248 src/Bol/Admin/SettingsPage.php:116
 msgid "Vandaag"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:246
+#: src/Admin/GoogleTab.php:254
 msgid "vs zelfde dag vorige week"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:259
+#: src/Admin/GoogleTab.php:267
 msgid "vs vorige 7 dagen"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:265 src/Bol/Admin/SettingsPage.php:214
+#: src/Admin/GoogleTab.php:273 src/Bol/Admin/SettingsPage.php:214
 msgid "Deze maand"
 msgstr ""
 
-#: src/Admin/GoogleTab.php:268
+#: src/Admin/GoogleTab.php:276
 msgid "Gecached voor 6 uur. Bedragen zijn schattingen van Google AdSense."
 msgstr ""
 
-#: src/Admin/ScanPage.php:32
+#: src/Admin/GoogleTab.php:339 src/Bol/Admin/SettingsPage.php:443
+msgid "Laatste 90 dagen"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:359
+msgid ""
+"Top 50 pagina's uit Search Console gekoppeld aan het aantal "
+"<strong>ThirstyAffiliates-links</strong> in het artikel. Pagina's met veel "
+"organisch verkeer maar weinig of geen affiliate links zijn kansen om meer "
+"commissie te verdienen."
+msgstr ""
+
+#: src/Admin/GoogleTab.php:383
+msgid "Geen GSC-data beschikbaar voor deze periode."
+msgstr ""
+
+#: src/Admin/GoogleTab.php:415
+msgid "Aff. links"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:461 src/Admin/TATab.php:287
+msgid "Bewerk artikel"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:470
+msgid "0 links — kans"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:471
+msgid "1–2 links — kan beter"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:472
+msgid "3+ links — goed"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:473
+msgid "geen artikel gevonden"
+msgstr ""
+
+#: src/Admin/GoogleTab.php:475
+msgid "GSC-data gecached voor 6 uur. TA link-tellingen zijn realtime."
+msgstr ""
+
+#: src/Admin/ScanPage.php:34
 msgid "Cache gewist. WordPress controleert nu op updates."
 msgstr ""
 
-#: src/Admin/ScanPage.php:39 src/Admin/SettingsTab.php:20
+#: src/Admin/ScanPage.php:41 src/Admin/SettingsTab.php:23
 msgid "Bol.com"
 msgstr ""
 
-#: src/Admin/ScanPage.php:40 src/Admin/SettingsTab.php:21
+#: src/Admin/ScanPage.php:42 src/Admin/SettingsTab.php:30
 msgid "TradeTracker"
 msgstr ""
 
-#: src/Admin/ScanPage.php:41
+#: src/Admin/ScanPage.php:43 src/Admin/SettingsTab.php:37
+msgid "Awin"
+msgstr ""
+
+#: src/Admin/ScanPage.php:44
 msgid "Google"
 msgstr ""
 
-#: src/Admin/ScanPage.php:42
+#: src/Admin/ScanPage.php:45
 msgid "ThirstyAffiliates"
 msgstr ""
 
-#: src/Admin/ScanPage.php:58
+#: src/Admin/ScanPage.php:60
 msgid "TB Money Manager"
 msgstr ""
 
-#: src/Admin/ScanPage.php:63
+#: src/Admin/ScanPage.php:65
 msgid "Controleer op updates"
+msgstr ""
+
+#: src/Admin/ScanPage.php:85 src/Bol/Admin/SettingsPage.php:67
+#: src/Plugin.php:77
+msgid "Instellingen"
+msgstr ""
+
+#: src/Admin/SettingsTab.php:24
+msgid ""
+"API credentials voor de Bol.com Affiliate Insights API. Maak een Client ID "
+"en Secret aan via het Bol.com partnerplatform."
+msgstr ""
+
+#: src/Admin/SettingsTab.php:31
+msgid ""
+"Klant-ID en toegangssleutel voor de TradeTracker Publisher API. Te vinden in "
+"je TradeTracker dashboard onder Account → API."
+msgstr ""
+
+#: src/Admin/SettingsTab.php:38
+msgid ""
+"API-token en Publisher ID voor de Awin Publisher API. Te vinden via Awin → "
+"rechtsboven menu → API Credentials."
 msgstr ""
 
 #: src/Admin/TATab.php:35
@@ -249,7 +494,7 @@ msgstr ""
 msgid "Orphaned Links"
 msgstr ""
 
-#: src/Admin/TATab.php:37 src/Admin/TATab.php:486
+#: src/Admin/TATab.php:37 src/Admin/TATab.php:446
 msgid "Link Scanner"
 msgstr ""
 
@@ -258,7 +503,7 @@ msgid "Unmanaged Links"
 msgstr ""
 
 #. translators: 1: /aanbeveling/ code tag, 2: Redirection plugin, 3: DB table code tag
-#: src/Admin/TATab.php:122
+#: src/Admin/TATab.php:87
 #, php-format
 msgid ""
 "Toont %1$s-URLs die een <strong>404 hebben opgeleverd</strong> — bezoekers "
@@ -268,57 +513,59 @@ msgid ""
 "je hem kunt herstellen in ThirstyAffiliates."
 msgstr ""
 
-#: src/Admin/TATab.php:135 src/Bol/Admin/SettingsPage.php:114
+#: src/Admin/TATab.php:100 src/Bol/Admin/SettingsPage.php:114
 #: src/Bol/Admin/SettingsPage.php:211 src/Bol/Admin/SettingsPage.php:439
 msgid "Periode:"
 msgstr ""
 
-#: src/Admin/TATab.php:143
+#: src/Admin/TATab.php:108
 msgid "Toon"
 msgstr ""
 
-#: src/Admin/TATab.php:152
+#: src/Admin/TATab.php:117
 #, php-format
 msgid "Redirection plugin niet actief of 404-logtabel (%s) niet gevonden."
 msgstr ""
 
-#: src/Admin/TATab.php:160
+#: src/Admin/TATab.php:125
 msgid "Geen /aanbeveling/ 404-hits gevonden voor deze periode."
 msgstr ""
 
-#: src/Admin/TATab.php:166 src/Admin/TradeTrackerTab.php:187
+#: src/Admin/TATab.php:131 src/Admin/TradeTracker/SettingsSubtab.php:92
 msgid "URL"
 msgstr ""
 
-#: src/Admin/TATab.php:167
+#: src/Admin/TATab.php:132
 msgid "Hits"
 msgstr ""
 
-#: src/Admin/TATab.php:168
+#: src/Admin/TATab.php:133
 msgid "Laatste hit"
 msgstr ""
 
-#: src/Admin/TATab.php:169 src/Admin/TATab.php:188 src/Admin/TATab.php:215
-#: src/Admin/TATab.php:248 src/Admin/TradeTrackerTab.php:1548
-#: src/Admin/TradeTrackerTab.php:1584 src/Admin/TradeTrackerTab.php:1610
-#: src/Admin/TradeTrackerTab.php:1645
+#: src/Admin/TATab.php:134 src/Admin/TATab.php:153 src/Admin/TATab.php:180
+#: src/Admin/TATab.php:213 src/Admin/TradeTracker/FonqSubtab.php:36
+#: src/Admin/TradeTracker/FonqSubtab.php:72
+#: src/Admin/TradeTracker/FonqSubtab.php:98
+#: src/Admin/TradeTracker/FonqSubtab.php:133
 msgid "Zoek in artikelen"
 msgstr ""
 
-#: src/Admin/TATab.php:220 src/Admin/TradeTrackerTab.php:1615
+#: src/Admin/TATab.php:185 src/Admin/TradeTracker/FonqSubtab.php:103
 msgid "Zoeken…"
 msgstr ""
 
-#: src/Admin/TATab.php:239 src/Admin/TATab.php:242
-#: src/Admin/TradeTrackerTab.php:1636 src/Admin/TradeTrackerTab.php:1639
+#: src/Admin/TATab.php:204 src/Admin/TATab.php:207
+#: src/Admin/TradeTracker/FonqSubtab.php:124
+#: src/Admin/TradeTracker/FonqSubtab.php:127
 msgid "Verberg ▲"
 msgstr ""
 
-#: src/Admin/TATab.php:241 src/Admin/TradeTrackerTab.php:1638
+#: src/Admin/TATab.php:206 src/Admin/TradeTracker/FonqSubtab.php:126
 msgid "Niet gevonden in gepubliceerde artikelen."
 msgstr ""
 
-#: src/Admin/TATab.php:276
+#: src/Admin/TATab.php:236
 msgid ""
 "Zoekt in alle <strong>live gepubliceerde artikelen</strong> naar links met "
 "het patroon <code>/aanbeveling/slug</code> die <strong>niet bekend zijn in "
@@ -329,81 +576,78 @@ msgid ""
 msgstr ""
 
 #. translators: %s = date/time of last scan
-#: src/Admin/TATab.php:295
+#: src/Admin/TATab.php:255
 #, php-format
 msgid "Laatste scan: %s"
 msgstr ""
 
-#: src/Admin/TATab.php:297 src/Admin/TATab.php:712
+#: src/Admin/TATab.php:257 src/Admin/TATab.php:634
 msgid "Herscan"
 msgstr ""
 
-#: src/Admin/TATab.php:301
+#: src/Admin/TATab.php:261
 msgid "Geen orphaned /aanbeveling/ links gevonden."
 msgstr ""
 
-#: src/Admin/TATab.php:308 src/Admin/TATab.php:387 src/Admin/TATab.php:807
+#: src/Admin/TATab.php:268 src/Admin/TATab.php:347 src/Admin/TATab.php:729
 msgid "Artikel"
 msgstr ""
 
-#: src/Admin/TATab.php:309 src/Admin/TATab.php:761
+#: src/Admin/TATab.php:269 src/Admin/TATab.php:683
 msgid "Gevonden URL"
 msgstr ""
 
-#: src/Admin/TATab.php:310
+#: src/Admin/TATab.php:270
 msgid "Voorkomens"
 msgstr ""
 
-#: src/Admin/TATab.php:327
-msgid "Bewerk artikel"
-msgstr ""
-
-#: src/Admin/TATab.php:337
+#: src/Admin/TATab.php:297
 msgid ""
 "Scan de gepubliceerde artikelen op orphaned /aanbeveling/ links — links die "
 "in artikelen staan maar niet meer actief zijn in ThirstyAffiliates."
 msgstr ""
 
-#: src/Admin/TATab.php:339
+#: src/Admin/TATab.php:299
 msgid "Doe analyse"
 msgstr ""
 
-#: src/Admin/TATab.php:363 src/Admin/TATab.php:834
+#: src/Admin/TATab.php:323 src/Admin/TATab.php:756
 msgid "Initialiseren…"
 msgstr ""
 
-#: src/Admin/TATab.php:388 src/Admin/TATab.php:603 src/Admin/TATab.php:807
+#: src/Admin/TATab.php:348 src/Admin/TATab.php:538 src/Admin/TATab.php:729
 msgid "van"
 msgstr ""
 
-#: src/Admin/TATab.php:416
+#: src/Admin/TATab.php:376
 msgid "Opslaan…"
 msgstr ""
 
-#: src/Admin/TATab.php:427
+#: src/Admin/TATab.php:387
 msgid "Klaar!"
 msgstr ""
 
-#: src/Admin/TATab.php:428
+#: src/Admin/TATab.php:388
 msgid "orphaned link(s) gevonden. Pagina wordt herladen…"
 msgstr ""
 
-#: src/Admin/TATab.php:433
+#: src/Admin/TATab.php:393
 msgid "Scan klaar, maar opslaan mislukt."
 msgstr ""
 
-#: src/Admin/TATab.php:448 src/Admin/TradeTrackerTab.php:526
-#: src/Admin/TradeTrackerTab.php:712
+#: src/Admin/TATab.php:408 src/Admin/TradeTracker/KliksSubtab.php:152
+#: src/Admin/TradeTracker/RapportSubtab.php:260
 msgid "Vorige"
 msgstr ""
 
-#: src/Admin/TATab.php:474 src/Admin/TradeTrackerTab.php:547
-#: src/Admin/TradeTrackerTab.php:737 src/Admin/TradeTrackerTab.php:1406
-#: src/Admin/TradeTrackerTab.php:1438
+#: src/Admin/TATab.php:434 src/Admin/TradeTracker/KliksSubtab.php:177
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:199
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:231
+#: src/Admin/TradeTracker/RapportSubtab.php:281
 msgid "Volgende"
 msgstr ""
 
-#: src/Admin/TATab.php:490
+#: src/Admin/TATab.php:450
 msgid ""
 "Controleert alle <strong>ThirstyAffiliates destination URLs</strong> op "
 "gebroken links door elk adres te opvragen en de HTTP-statuscode te "
@@ -414,635 +658,603 @@ msgid ""
 "links herstellen voordat bezoekers erop klikken."
 msgstr ""
 
-#: src/Admin/TATab.php:500 src/Bol/Admin/SettingsPage.php:697
+#: src/Admin/TATab.php:460 src/Bol/Admin/SettingsPage.php:697
 msgid "Totaal links"
 msgstr ""
 
-#: src/Admin/TATab.php:504
+#: src/Admin/TATab.php:464
 msgid "Bol.com (overgeslagen)"
 msgstr ""
 
-#: src/Admin/TATab.php:508
+#: src/Admin/TATab.php:468
 msgid "Te scannen"
 msgstr ""
 
-#: src/Admin/TATab.php:515
+#: src/Admin/TATab.php:475
 msgid "Domein"
 msgstr ""
 
-#: src/Admin/TATab.php:516
+#: src/Admin/TATab.php:476
 msgid "Links"
 msgstr ""
 
 #. translators: %d = number of links to scan
-#: src/Admin/TATab.php:534
+#: src/Admin/TATab.php:494
 #, php-format
 msgid "Start Scan (%d links)"
 msgstr ""
 
-#: src/Admin/TATab.php:538
+#: src/Admin/TATab.php:498
 msgid "Geen links te scannen."
 msgstr ""
 
-#: src/Admin/TATab.php:589
+#: src/Admin/TATab.php:524
 msgid "Voorbereiden…"
 msgstr ""
 
-#: src/Admin/TATab.php:596
+#: src/Admin/TATab.php:531
 msgid "Klaar."
 msgstr ""
 
-#: src/Admin/TATab.php:596
+#: src/Admin/TATab.php:531
 msgid "gebroken link(s) gevonden."
 msgstr ""
 
-#: src/Admin/TATab.php:598
+#: src/Admin/TATab.php:533
 msgid "Geen gebroken links gevonden."
 msgstr ""
 
-#: src/Admin/TATab.php:603 src/Bol/Admin/SettingsPage.php:484
+#: src/Admin/TATab.php:538 src/Bol/Admin/SettingsPage.php:484
 msgid "Link"
 msgstr ""
 
-#: src/Admin/TATab.php:618
+#: src/Admin/TATab.php:553
 msgid "Gebroken links:"
 msgstr ""
 
-#: src/Admin/TATab.php:621 src/Admin/TradeTrackerTab.php:1545
+#: src/Admin/TATab.php:556 src/Admin/TradeTracker/FonqSubtab.php:33
 #: src/Bol/Admin/SettingsPage.php:833
 msgid "Link naam"
 msgstr ""
 
-#: src/Admin/TATab.php:622 src/Admin/TradeTrackerTab.php:1546
+#: src/Admin/TATab.php:557 src/Admin/TradeTracker/FonqSubtab.php:34
 msgid "Destination URL"
 msgstr ""
 
-#: src/Admin/TATab.php:623 src/Admin/TradeTrackerTab.php:189
-#: src/Admin/TradeTrackerTab.php:232 src/Admin/TradeTrackerTab.php:1161
-#: src/Bol/Admin/SettingsPage.php:696
-msgid "Status"
-msgstr ""
-
-#: src/Admin/TATab.php:624
+#: src/Admin/TATab.php:559
 msgid "Gebruikt in"
 msgstr ""
 
-#: src/Admin/TATab.php:625 src/Admin/TradeTrackerTab.php:1547
+#: src/Admin/TATab.php:560 src/Admin/TradeTracker/FonqSubtab.php:35
 msgid "Bewerk"
 msgstr ""
 
-#: src/Admin/TATab.php:630
+#: src/Admin/TATab.php:565
 msgid "Verbinding mislukt"
 msgstr ""
 
-#: src/Admin/TATab.php:642 src/Admin/TradeTrackerTab.php:1578
+#: src/Admin/TATab.php:577 src/Admin/TradeTracker/FonqSubtab.php:66
 msgid "Bewerk in TA"
 msgstr ""
 
-#: src/Admin/TATab.php:673
+#: src/Admin/TATab.php:608
 msgid "Unmanaged Links Scanner"
 msgstr ""
 
-#: src/Admin/TATab.php:675
+#: src/Admin/TATab.php:610
 msgid ""
 "Zoekt in alle gepubliceerde berichten en pagina's naar affiliate-links die "
 "<strong>niet</strong> via ThirstyAffiliates lopen. Als er een TA-link "
 "bestaat met dezelfde bestemmings-URL, kun je de link direct vervangen."
 msgstr ""
 
-#: src/Admin/TATab.php:695
+#: src/Admin/TATab.php:617
 msgid "Zoekpatronen (actief bij volgende scan):"
 msgstr ""
 
 #. translators: %d = number of links found
-#: src/Admin/TATab.php:704
+#: src/Admin/TATab.php:626
 msgid "gevonden"
 msgstr ""
 
-#: src/Admin/TATab.php:712
+#: src/Admin/TATab.php:634
 msgid "Scan starten"
 msgstr ""
 
 #. translators: 1: date/time, 2: count
-#: src/Admin/TATab.php:718
+#: src/Admin/TATab.php:640
 #, php-format
 msgid "Laatste scan: %1$s — %2$d links gevonden"
 msgstr ""
 
-#: src/Admin/TATab.php:721
+#: src/Admin/TATab.php:643
 msgid "Nog niet gescand."
 msgstr ""
 
-#: src/Admin/TATab.php:735
+#: src/Admin/TATab.php:657
 msgid "Klik op <strong>Scan starten</strong> om te beginnen."
 msgstr ""
 
-#: src/Admin/TATab.php:739
+#: src/Admin/TATab.php:661
 msgid "Geen onbeheerde links gevonden voor de geselecteerde patronen."
 msgstr ""
 
-#: src/Admin/TATab.php:746
+#: src/Admin/TATab.php:668
 msgid "Filter weergave:"
 msgstr ""
 
-#: src/Admin/TATab.php:753
+#: src/Admin/TATab.php:675
 msgid "Filter"
 msgstr ""
 
 #. translators: %d = number of links shown
-#: src/Admin/TATab.php:756
+#: src/Admin/TATab.php:678
 #, php-format
 msgid "%d link(s) weergegeven."
 msgstr ""
 
-#: src/Admin/TATab.php:759
+#: src/Admin/TATab.php:681
 msgid "Bericht"
 msgstr ""
 
-#: src/Admin/TATab.php:760 src/Admin/TradeTrackerTab.php:188
+#: src/Admin/TATab.php:682 src/Admin/TradeTracker/SettingsSubtab.php:93
 #: src/Bol/Admin/SettingsPage.php:825
 msgid "Type"
 msgstr ""
 
-#: src/Admin/TATab.php:762
+#: src/Admin/TATab.php:684
 msgid "Anchor tekst"
 msgstr ""
 
-#: src/Admin/TATab.php:763
+#: src/Admin/TATab.php:685
 msgid "TA match?"
 msgstr ""
 
-#: src/Admin/TATab.php:764 src/Admin/TradeTrackerTab.php:1473
+#: src/Admin/TATab.php:686 src/Admin/TradeTracker/ProductfeedSubtab.php:266
 msgid "Actie"
 msgstr ""
 
-#: src/Admin/TATab.php:785
+#: src/Admin/TATab.php:707
 #, php-format
 msgid "Vervang door: %s"
 msgstr ""
 
-#: src/Admin/TATab.php:786 src/Admin/TATab.php:862
+#: src/Admin/TATab.php:708 src/Admin/TATab.php:784
 msgid "Vervang door TA-link"
 msgstr ""
 
-#: src/Admin/TATab.php:789
+#: src/Admin/TATab.php:711
 msgid "Geen match — maak eerst een TA-link"
 msgstr ""
 
-#: src/Admin/TATab.php:812
+#: src/Admin/TATab.php:734
 msgid "Scan klaar. Pagina wordt herladen…"
 msgstr ""
 
-#: src/Admin/TATab.php:826 src/Admin/TATab.php:845 src/Admin/TATab.php:862
+#: src/Admin/TATab.php:748 src/Admin/TATab.php:767 src/Admin/TATab.php:784
 msgid "Netwerkfout:"
 msgstr ""
 
-#: src/Admin/TATab.php:832
+#: src/Admin/TATab.php:754
 msgid "Selecteer minimaal één patroon."
 msgstr ""
 
-#: src/Admin/TATab.php:850
+#: src/Admin/TATab.php:772
 msgid ""
 "Weet je zeker dat je deze URL in het artikel wilt vervangen door de "
 "ThirstyAffiliates-link?"
 msgstr ""
 
-#: src/Admin/TATab.php:859
+#: src/Admin/TATab.php:781
 msgid "Vervangen"
 msgstr ""
 
-#: src/Admin/TATab.php:860
+#: src/Admin/TATab.php:782
 msgid "Onbekende fout"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:60
-msgid "Sales"
+#: src/Admin/TradeTracker/FonqSubtab.php:21
+msgid "Geen actieve FONQ.nl links gevonden in ThirstyAffiliates."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:61 src/Admin/TradeTrackerTab.php:325
-#: src/Admin/TradeTrackerTab.php:480 src/Bol/Admin/SettingsPage.php:176
-#: src/Bol/Admin/SettingsPage.php:204 src/Bol/Admin/SettingsPage.php:487
-msgid "Kliks"
+#: src/Admin/TradeTracker/FonqSubtab.php:26
+msgid "FONQ.nl links gevonden in ThirstyAffiliates."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:62
-msgid "Rapport"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:64
-msgid "FONQ.nl"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:65
-msgid "Productbrowser"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:117
-msgid "Instellingen opgeslagen en cache gewist."
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:134
-msgid "API inloggegevens"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:137
-msgid "Klant-ID"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:140
-msgid "bijv. 26710"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:143
-msgid "Toegangssleutel"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:149
-msgid "Opslaan"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:151
-msgid "Cache vernieuwen"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:156
-msgid "Vul de inloggegevens in om data op te halen."
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:162 src/Admin/TradeTrackerTab.php:170
-msgid "Verbindingsfout:"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:181
-msgid "Affiliate sites"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:185 src/Admin/TradeTrackerTab.php:228
-#: src/Admin/TradeTrackerTab.php:675 src/Admin/TradeTrackerTab.php:1157
-msgid "ID"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:186 src/Admin/TradeTrackerTab.php:229
-#: src/Bol/Admin/SettingsPage.php:714
-msgid "Naam"
-msgstr ""
-
-#. translators: %d = number of subscribed campaigns
-#: src/Admin/TradeTrackerTab.php:219
-#, php-format
-msgid "Geabonneerde campagnes (%d)"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:223
-msgid "Geen geabonneerde campagnes."
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:230 src/Admin/TradeTrackerTab.php:1471
-msgid "Categorie"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:231
-msgid "Commissie type"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:266 src/Admin/TradeTrackerTab.php:568
-#: src/Admin/TradeTrackerTab.php:752 src/Admin/TradeTrackerTab.php:985
-#: src/Admin/TradeTrackerTab.php:1205
+#: src/Admin/TradeTracker/KliksSubtab.php:25
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:19
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:19
+#: src/Admin/TradeTracker/RapportSubtab.php:24
+#: src/Admin/TradeTracker/SalesSubtab.php:23
 msgid "Vul eerst de inloggegevens in via het tabblad Instellingen."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:277
-msgid "24 uur"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:277
-msgid "1 uur"
-msgstr ""
-
-#. translators: 1: date/time, 2: TTL interval
-#: src/Admin/TradeTrackerTab.php:281
-#, php-format
-msgid "Bijgewerkt: %1$s · vernieuwt elke %2$s"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:285
-msgid "Tijdstip onbekend"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:294 src/Admin/TradeTrackerTab.php:637
-msgid "Cache gewist — data wordt opnieuw opgehaald bij TradeTracker."
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:301 src/Admin/TradeTrackerTab.php:584
-#: src/Admin/TradeTrackerTab.php:1000
-msgid "Jaar:"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:311 src/Admin/TradeTrackerTab.php:668
-msgid "Vernieuwen"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:326
-msgid "Kliks uniek"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:327
-msgid "Leads #"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:328
-msgid "Leads €"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:329
-msgid "Sales #"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:330
-msgid "Sales €"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:331
-msgid "Totaal €"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:350 src/Bol/Admin/SettingsPage.php:226
-msgid "Maand"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:383
-msgid "Totaal"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:447
-msgid "Meest geklikt — per link"
-msgstr ""
-
-#. translators: 1: unique link count, 2: total click count
-#: src/Admin/TradeTrackerTab.php:452
-#, php-format
-msgid "%1$s unieke links · %2$s kliks totaal"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:478 src/Admin/TradeTrackerTab.php:676
-#: src/Admin/TradeTrackerTab.php:805 src/Admin/TradeTrackerTab.php:1158
-#: src/Admin/TradeTrackerTab.php:1272
-msgid "Campagne"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:479 src/Admin/TradeTrackerTab.php:677
-#: src/Admin/TradeTrackerTab.php:822 src/Admin/TradeTrackerTab.php:1159
-msgid "Referentie"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:481
-msgid "Open link in nieuw tabblad"
-msgstr ""
-
 #. translators: %s = year number
-#: src/Admin/TradeTrackerTab.php:606
+#: src/Admin/TradeTracker/KliksSubtab.php:63
 #, php-format
 msgid "Geen kliks gevonden voor %s."
 msgstr ""
 
+#: src/Admin/TradeTracker/KliksSubtab.php:77
+#: src/Admin/TradeTracker/RapportSubtab.php:52
+msgid "Cache gewist — data wordt opnieuw opgehaald bij TradeTracker."
+msgstr ""
+
 #. translators: %s = date/time of last fetch
-#: src/Admin/TradeTrackerTab.php:644
+#: src/Admin/TradeTracker/KliksSubtab.php:84
 #, php-format
 msgid "Bijgewerkt: %s · vernieuwt elke 24 uur"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:647
+#: src/Admin/TradeTracker/KliksSubtab.php:87
 msgid "Tijdstip onbekend — klik Vernieuwen om de cache te vullen"
 msgstr ""
 
 #. translators: 1: click count, 2: year, 3: current page, 4: total pages
-#: src/Admin/TradeTrackerTab.php:659
+#: src/Admin/TradeTracker/KliksSubtab.php:99
 #, php-format
 msgid "%1$s kliks in %2$s — pagina %3$s van %4$s"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:674
-msgid "Datum"
+#: src/Admin/TradeTracker/KliksSubtab.php:108
+#: src/Admin/TradeTracker/RapportSubtab.php:69
+msgid "Vernieuwen"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:678
+#: src/Admin/TradeTracker/KliksSubtab.php:116
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:56
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:65
+#: src/Admin/TradeTracker/RapportSubtab.php:212
+#: src/Admin/TradeTracker/SalesSubtab.php:182
+msgid "Campagne"
+msgstr ""
+
+#: src/Admin/TradeTracker/KliksSubtab.php:118
 msgid "Apparaat"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:679
+#: src/Admin/TradeTracker/KliksSubtab.php:119
 msgid "Land"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:680
+#: src/Admin/TradeTracker/KliksSubtab.php:120
 msgid "Herkomst"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:807
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:58
 msgid "— Selecteer campagne —"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:812
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:63
 msgid "Alleen geaccepteerde campagnes."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:816
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:67
 msgid "Doel-URL"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:816
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:67
 msgid "leeg = homepage van campagne"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:822
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:73
 msgid "optioneel"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:823
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:74
 msgid "bijv. loopkamille"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:824
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:75
 msgid "Gebruik alleen letters, cijfers en koppeltekens."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:828
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:79
 msgid "Gegenereerde tekstlink"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:832
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:83
 msgid "Kopieer link"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:833 src/Bol/Admin/SettingsPage.php:857
+#: src/Admin/TradeTracker/LinkgeneratorSubtab.php:84
+#: src/Bol/Admin/SettingsPage.php:857
 msgid "Gekopieerd!"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1018
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:67
+msgid "— Alle campagnes —"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:74
+msgid "Productfeed"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:76
+msgid "— Alle productfeeds —"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:86
+msgid "Zoekwoord"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:87
+msgid "bijv. vogelvoer"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:90
+msgid "Per pagina"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:101
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:173
+msgid "Zoeken"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:158
+msgid "Selecteer een campagne of voer een zoekwoord in."
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:168
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:211
+msgid "Laden…"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:169
+msgid "Producten ophalen…"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:176
+msgid "Fout bij ophalen."
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:182
+msgid "Geen producten gevonden."
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:192
+msgid ""
+"resultaten gevonden — selecteer een specifieke feed voor meer resultaten."
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:199
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:231
+msgid "laden →"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:255
+msgid "Verbindingsfout."
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:262
+msgid "Foto"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:263
+msgid "Naam & beschrijving"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:264
+msgid "Feed"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:264
+#: src/Admin/TradeTracker/SettingsSubtab.php:135
+msgid "Categorie"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:265
+msgid "Prijs"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:276
+msgid "Geen foto"
+msgstr ""
+
+#: src/Admin/TradeTracker/ProductfeedSubtab.php:280
+msgid "Bekijk"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:35
+msgid "24 uur"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:35
+msgid "1 uur"
+msgstr ""
+
+#. translators: 1: date/time, 2: TTL interval
+#: src/Admin/TradeTracker/RapportSubtab.php:39
+#, php-format
+msgid "Bijgewerkt: %1$s · vernieuwt elke %2$s"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:43
+msgid "Tijdstip onbekend"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:83
+#: src/Admin/TradeTracker/RapportSubtab.php:214
+#: src/Admin/TradeTrackerTab.php:79 src/Bol/Admin/SettingsPage.php:176
+#: src/Bol/Admin/SettingsPage.php:204 src/Bol/Admin/SettingsPage.php:487
+msgid "Kliks"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:84
+msgid "Kliks uniek"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:85
+msgid "Leads #"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:86
+msgid "Leads €"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:87
+msgid "Sales #"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:88
+msgid "Sales €"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:89
+msgid "Totaal €"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:99
+#: src/Bol/Admin/SettingsPage.php:226
+msgid "Maand"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:132
+msgid "Totaal"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:194
+msgid "Meest geklikt — per link"
+msgstr ""
+
+#. translators: 1: unique link count, 2: total click count
+#: src/Admin/TradeTracker/RapportSubtab.php:199
+#, php-format
+msgid "%1$s unieke links · %2$s kliks totaal"
+msgstr ""
+
+#: src/Admin/TradeTracker/RapportSubtab.php:215
+msgid "Open link in nieuw tabblad"
+msgstr ""
+
+#: src/Admin/TradeTracker/SalesSubtab.php:56
 msgid "Uitbetaling"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1021
+#: src/Admin/TradeTracker/SalesSubtab.php:59
 msgid "Openstaand"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1026
+#: src/Admin/TradeTracker/SalesSubtab.php:64
 msgid "transactie"
 msgid_plural "transacties"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/TradeTrackerTab.php:1033
+#: src/Admin/TradeTracker/SalesSubtab.php:71
 msgid "Laatste betaling"
 msgstr ""
 
 #. translators: %s = date of payment
-#: src/Admin/TradeTrackerTab.php:1040
+#: src/Admin/TradeTracker/SalesSubtab.php:78
 #, php-format
 msgid "op %s"
 msgstr ""
 
 #. translators: %s = remaining amount until payout threshold
-#: src/Admin/TradeTrackerTab.php:1054
+#: src/Admin/TradeTracker/SalesSubtab.php:92
 #, php-format
 msgid "Minimumbedrag voor uitbetaling is € 25,00 — nog € %s te gaan."
 msgstr ""
 
 #. translators: %s = year number
-#: src/Admin/TradeTrackerTab.php:1079
+#: src/Admin/TradeTracker/SalesSubtab.php:117
 #, php-format
 msgid "Geen sales gevonden voor %s."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1102
+#: src/Admin/TradeTracker/SalesSubtab.php:140
 msgid "Geaccepteerd"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1103
-msgid "In behandeling"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1104
-msgid "Afgekeurd"
-msgstr ""
-
 #. translators: %d = number of sales
-#: src/Admin/TradeTrackerTab.php:1131
+#: src/Admin/TradeTracker/SalesSubtab.php:155
 #, php-format
 msgid "%d sales"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1136
-msgid "totaal"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1156
+#: src/Admin/TradeTracker/SalesSubtab.php:180
 msgid "Registratiedatum"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1160
+#: src/Admin/TradeTracker/SalesSubtab.php:184
 msgid "Productgroep"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1162
+#: src/Admin/TradeTracker/SalesSubtab.php:186
 msgid "Bestelbedr"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1163 src/Bol/Admin/SettingsPage.php:178
-#: src/Bol/Admin/SettingsPage.php:206
-msgid "Commissie"
+#: src/Admin/TradeTracker/SettingsSubtab.php:39
+msgid "API inloggegevens"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1274
-msgid "— Alle campagnes —"
+#: src/Admin/TradeTracker/SettingsSubtab.php:42
+msgid "Klant-ID"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1281
-msgid "Productfeed"
+#: src/Admin/TradeTracker/SettingsSubtab.php:45
+msgid "bijv. 26710"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1283
-msgid "— Alle productfeeds —"
+#: src/Admin/TradeTracker/SettingsSubtab.php:48
+msgid "Toegangssleutel"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1293
-msgid "Zoekwoord"
+#: src/Admin/TradeTracker/SettingsSubtab.php:56
+msgid "Cache vernieuwen"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1294
-msgid "bijv. vogelvoer"
+#: src/Admin/TradeTracker/SettingsSubtab.php:61
+msgid "Vul de inloggegevens in om data op te halen."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1297
-msgid "Per pagina"
+#: src/Admin/TradeTracker/SettingsSubtab.php:86
+msgid "Affiliate sites"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1308 src/Admin/TradeTrackerTab.php:1380
-msgid "Zoeken"
+#: src/Admin/TradeTracker/SettingsSubtab.php:91
+#: src/Admin/TradeTracker/SettingsSubtab.php:134
+#: src/Bol/Admin/SettingsPage.php:714
+msgid "Naam"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1365
-msgid "Selecteer een campagne of voer een zoekwoord in."
+#. translators: %d = number of subscribed campaigns
+#: src/Admin/TradeTracker/SettingsSubtab.php:124
+#, php-format
+msgid "Geabonneerde campagnes (%d)"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1375 src/Admin/TradeTrackerTab.php:1418
-msgid "Laden…"
+#: src/Admin/TradeTracker/SettingsSubtab.php:128
+msgid "Geen geabonneerde campagnes."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1376
-msgid "Producten ophalen…"
+#: src/Admin/TradeTracker/SettingsSubtab.php:136
+msgid "Commissie type"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1383
-msgid "Fout bij ophalen."
+#: src/Admin/TradeTrackerTab.php:78
+msgid "Sales"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1389
-msgid "Geen producten gevonden."
+#: src/Admin/TradeTrackerTab.php:80
+msgid "Rapport"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1399
-msgid ""
-"resultaten gevonden — selecteer een specifieke feed voor meer resultaten."
+#: src/Admin/TradeTrackerTab.php:82
+msgid "FONQ.nl"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1406 src/Admin/TradeTrackerTab.php:1438
-msgid "laden →"
+#: src/Admin/TradeTrackerTab.php:83
+msgid "Productbrowser"
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1462
-msgid "Verbindingsfout."
+#: src/Bol/Admin/AjaxHandlerService.php:168
+msgid "Ongeldig datumbereik."
 msgstr ""
 
-#: src/Admin/TradeTrackerTab.php:1469
-msgid "Foto"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1470
-msgid "Naam & beschrijving"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1471
-msgid "Feed"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1472
-msgid "Prijs"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1483
-msgid "Geen foto"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1487
-msgid "Bekijk"
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1533
-msgid "Geen actieve FONQ.nl links gevonden in ThirstyAffiliates."
-msgstr ""
-
-#: src/Admin/TradeTrackerTab.php:1538
-msgid "FONQ.nl links gevonden in ThirstyAffiliates."
+#: src/Bol/Admin/AjaxHandlerService.php:246
+msgid "CSV-uitvoer kon niet worden geopend."
 msgstr ""
 
 #. translators: %s = link to settings page
@@ -1105,10 +1317,6 @@ msgstr ""
 
 #: src/Bol/Admin/SettingsPage.php:197
 msgid "Prestaties"
-msgstr ""
-
-#: src/Bol/Admin/SettingsPage.php:201
-msgid "Metriek:"
 msgstr ""
 
 #: src/Bol/Admin/SettingsPage.php:213
@@ -1217,10 +1425,6 @@ msgstr ""
 
 #: src/Bol/Admin/SettingsPage.php:442
 msgid "Laatste 60 dagen"
-msgstr ""
-
-#: src/Bol/Admin/SettingsPage.php:443
-msgid "Laatste 90 dagen"
 msgstr ""
 
 #: src/Bol/Admin/SettingsPage.php:444
@@ -1565,72 +1769,68 @@ msgstr ""
 msgid "Kopieer"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1040
+#: src/Bol/Admin/SettingsPage.php:1045
 msgid "Instellingen opslaan"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1044
+#: src/Bol/Admin/SettingsPage.php:1049
 msgid "API verbindingen testen"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1045
+#: src/Bol/Admin/SettingsPage.php:1050
 msgid ""
 "Test of de ingevoerde credentials een geldig access token kunnen ophalen bij "
 "bol.com."
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1048
+#: src/Bol/Admin/SettingsPage.php:1053
 msgid "Reporting API"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1049
+#: src/Bol/Admin/SettingsPage.php:1054
 msgid ""
 "Gebruikt voor orders, commissies en promotie-rapporten. Credentials staan "
 "onder"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1049
+#: src/Bol/Admin/SettingsPage.php:1054
 msgid "API Credentials"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1049 src/Bol/Admin/SettingsPage.php:1055
+#: src/Bol/Admin/SettingsPage.php:1054 src/Bol/Admin/SettingsPage.php:1060
 msgid "hierboven."
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1050 src/Bol/Admin/SettingsPage.php:1056
-msgid "Verbinding testen"
-msgstr ""
-
-#: src/Bol/Admin/SettingsPage.php:1054 src/Bol/Admin/SettingsPage.php:1055
+#: src/Bol/Admin/SettingsPage.php:1059 src/Bol/Admin/SettingsPage.php:1060
 msgid "Marketing Catalog API"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1055
+#: src/Bol/Admin/SettingsPage.php:1060
 msgid ""
 "Gebruikt voor productdata op EAN (prijs, afbeeldingen, ratings). Credentials "
 "staan onder"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1061
+#: src/Bol/Admin/SettingsPage.php:1066
 msgid "Cache"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1062
+#: src/Bol/Admin/SettingsPage.php:1067
 msgid ""
 "API-data wordt tot 1 uur gecached. Gebruik deze knop om de cache te legen en "
 "verse data op te halen bij de volgende paginabezoek."
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1063
+#: src/Bol/Admin/SettingsPage.php:1068
 msgid "Cache legen"
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1066
+#: src/Bol/Admin/SettingsPage.php:1071
 msgid "API credentials aanvragen"
 msgstr ""
 
 #. translators: %s = link to bol.com partner platform
-#: src/Bol/Admin/SettingsPage.php:1070
+#: src/Bol/Admin/SettingsPage.php:1075
 #, php-format
 msgid ""
 "Log in op het %s, ga naar <strong>Account → Open API</strong> en voeg de "
@@ -1638,6 +1838,64 @@ msgid ""
 "koppeling."
 msgstr ""
 
-#: src/Bol/Admin/SettingsPage.php:1071
+#: src/Bol/Admin/SettingsPage.php:1076
 msgid "bol.com partnerplatform"
+msgstr ""
+
+#: src/Bol/Service/ReportDataService.php:20
+msgid "Ongeldige grafiekparameters."
+msgstr ""
+
+#: src/Bol/Service/ReportDataService.php:136
+msgid "Ongeldige grafiekgranulariteit."
+msgstr ""
+
+#: src/Service/AwinService.php:51
+msgid "Ongeldig jaar voor Awin-transacties."
+msgstr ""
+
+#: src/Service/AwinService.php:61
+msgid ""
+"Awin-data wordt per maand opgeslagen. Vernieuw de pagina om de resterende "
+"maanden op te halen."
+msgstr ""
+
+#: src/Service/AwinService.php:192
+msgid "Geen Awin API-token ingesteld."
+msgstr ""
+
+#: src/Service/AwinService.php:217
+msgid "Ongeldige API-token of geen toegang."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: response body snippet
+#: src/Service/AwinService.php:223
+#, php-format
+msgid "Awin API fout (HTTP %1$s): %2$s"
+msgstr ""
+
+#: src/Service/AwinService.php:231
+msgid "Ongeldig JSON-antwoord van Awin API."
+msgstr ""
+
+#: src/Service/ScanCacheService.php:45
+msgid "Scanresultaten konden niet worden gecodeerd."
+msgstr ""
+
+#: src/Service/ScanCacheService.php:58
+msgid "Scanresultaten konden niet worden opgeslagen."
+msgstr ""
+
+#: src/Service/TradeTrackerService.php:189
+msgid ""
+"TradeTracker-rapport wordt per maand opgeslagen. Vernieuw de pagina om de "
+"resterende maanden op te halen."
+msgstr ""
+
+#: src/Service/UnmanagedLinkScanner.php:27
+msgid "Scantabel kon niet worden leeggemaakt."
+msgstr ""
+
+#: src/Service/UnmanagedLinkScanner.php:89
+msgid "Scangegevens konden niet worden opgeslagen."
 msgstr ""

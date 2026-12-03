@@ -23,8 +23,9 @@ class ApiAuthService {
 			return $new_token_data;
 		}
 
-		if ( isset( $new_token_data['access_token'] ) && isset( $new_token_data['expires_in'] ) ) {
-			set_transient( self::ACCESS_TOKEN_TRANSIENT_KEY, $new_token_data, $new_token_data['expires_in'] - 30 );
+		if ( isset( $new_token_data['access_token'] ) && isset( $new_token_data['expires_in'] )
+			&& is_numeric( $new_token_data['expires_in'] ) && (int) $new_token_data['expires_in'] > 0 ) {
+			set_transient( self::ACCESS_TOKEN_TRANSIENT_KEY, $new_token_data, max( 1, (int) $new_token_data['expires_in'] - 30 ) );
 			return $new_token_data['access_token'];
 		}
 
@@ -49,6 +50,7 @@ class ApiAuthService {
 					'Authorization' => 'Basic ' . base64_encode( $client_id . ':' . $client_secret ),
 				),
 				'timeout' => 20,
+				'redirection' => 0,
 			)
 		);
 

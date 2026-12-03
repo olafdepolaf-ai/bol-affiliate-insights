@@ -34,13 +34,15 @@ class DashboardWidget {
 	}
 
 	public function render(): void {
-		// Allow manual cache flush via ?tbmm_flush_widget=1.
-		if ( isset( $_GET['tbmm_flush_widget'] ) ) {
+		// Alleen de knop in de widget mag de cache wissen.
+		if ( isset( $_GET['tbmm_flush_widget'], $_GET['_wpnonce'] )
+			&& is_string( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'tbmm_flush_widget' ) ) {
 			delete_transient( self::CACHE_KEY );
 		}
 
 		$data = get_transient( self::CACHE_KEY );
-		if ( false === $data ) {
+		if ( ! is_array( $data ) ) {
 			$data = $this->fetch_all();
 			set_transient( self::CACHE_KEY, $data, self::CACHE_TTL );
 		}
@@ -385,7 +387,7 @@ class DashboardWidget {
 		<div class="tbmm-footer">
 			<span>Bijgewerkt om <?php echo esc_html( $data['generated_at'] ?? '—' ); ?></span>
 			<span>
-				<a href="<?php echo esc_url( add_query_arg( 'tbmm_flush_widget', '1' ) ); ?>">↻</a>
+				<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'tbmm_flush_widget', '1' ), 'tbmm_flush_widget' ) ); ?>">↻</a>
 				&nbsp;
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=tb-money-manager' ) ); ?>">Rapport →</a>
 			</span>

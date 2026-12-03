@@ -53,7 +53,7 @@ class TradeTrackerTab {
 
 		$year = isset( $_GET['jaar'] ) ? max( 2015, min( (int) gmdate( 'Y' ), (int) $_GET['jaar'] ) ) : (int) gmdate( 'Y' );
 
-		if ( isset( $_GET['tbmm_flush_clicks'] )
+		if ( isset( $_GET['tbmm_flush_clicks'] ) && is_string( $_GET['tbmm_flush_clicks'] )
 			&& wp_verify_nonce( sanitize_key( $_GET['tbmm_flush_clicks'] ), 'tbmm_flush_clicks_' . $year )
 		) {
 			$this->service->clear_clicks_cache( $site_id, $year );
@@ -61,7 +61,7 @@ class TradeTrackerTab {
 			exit;
 		}
 
-		if ( isset( $_GET['tbmm_flush_rapport'] )
+		if ( isset( $_GET['tbmm_flush_rapport'] ) && is_string( $_GET['tbmm_flush_rapport'] )
 			&& wp_verify_nonce( sanitize_key( $_GET['tbmm_flush_rapport'] ), 'tbmm_flush_rapport_' . $year )
 		) {
 			$this->service->clear_report_cache( $site_id, $year );
@@ -72,7 +72,7 @@ class TradeTrackerTab {
 
 	public function render(): void {
 		$base_url = admin_url( 'admin.php?page=tb-money-manager&tab=tradetracker' );
-		$subtab   = isset( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'sales';
+		$subtab   = isset( $_GET['subtab'] ) && is_string( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'sales';
 
 		$subtabs = [
 			'sales'         => __( 'Sales', 'tbmm' ),

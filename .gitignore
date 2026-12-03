@@ -3,7 +3,7 @@ dist/
 *.zip
 !tools/*.zip
 
-# Claude Code (AI assistant) — niet committen in publieke repo
+# Lokale AI-assistentbestanden — niet committen
 CLAUDE.md
 .claude/
 

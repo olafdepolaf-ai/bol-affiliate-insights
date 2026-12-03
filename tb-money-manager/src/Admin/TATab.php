@@ -38,7 +38,7 @@ class TATab {
 			'unmanaged-links' => __( 'Unmanaged Links', 'tbmm' ),
 		);
 
-		$current_subtab = isset( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'aanbeveling-404';
+		$current_subtab = isset( $_GET['subtab'] ) && is_string( $_GET['subtab'] ) ? sanitize_key( $_GET['subtab'] ) : 'aanbeveling-404';
 		if ( ! array_key_exists( $current_subtab, $subtabs ) ) {
 			$current_subtab = 'aanbeveling-404';
 		}
@@ -71,7 +71,7 @@ class TATab {
 
 	private function render_aanbeveling_404_subtab(): void {
 		$allowed_periods = \TuinenBalkon\TBMoneyManager\Service\OrphanedLinkScanner::PERIODS;
-		$selected_period = isset( $_GET['redir_period'] ) && array_key_exists( $_GET['redir_period'], $allowed_periods )
+		$selected_period = isset( $_GET['redir_period'] ) && is_string( $_GET['redir_period'] ) && array_key_exists( $_GET['redir_period'], $allowed_periods )
 			? sanitize_key( $_GET['redir_period'] )
 			: '7days';
 
@@ -593,7 +593,7 @@ class TATab {
 		$nonce     = wp_create_nonce( 'tbmm_unmanaged_nonce' );
 
 		$filter_types = isset( $_GET['types'] ) && is_array( $_GET['types'] )
-			? array_intersect( array_map( 'sanitize_key', $_GET['types'] ), $all_types )
+			? array_intersect( array_map( 'sanitize_key', array_filter( $_GET['types'], 'is_string' ) ), $all_types )
 			: $all_types;
 
 		$rows = $this->unmanaged_scanner->get_results( $filter_types );
@@ -779,7 +779,7 @@ class TATab {
 						.then(function(data) {
 							var row = btn.closest('tr');
 							if (data.success) { row.style.background = '#edfaef'; row.cells[row.cells.length - 1].innerHTML = '<span style="color:#00a32a;font-size:12px;">&#10003; <?php echo esc_js( __( 'Vervangen', 'tbmm' ) ); ?></span>'; }
-							else { row.cells[row.cells.length - 1].innerHTML = '<span style="color:#b32d2e;font-size:12px;">&#9888; ' + (data.data && data.data.message ? data.data.message : <?php echo wp_json_encode( __( 'Onbekende fout', 'tbmm' ) ); ?>) + '</span>'; }
+							else { row.cells[row.cells.length - 1].textContent = '⚠ ' + (data.data && data.data.message ? data.data.message : <?php echo wp_json_encode( __( 'Onbekende fout', 'tbmm' ) ); ?>); }
 						})
 						.catch(function(err) { btn.disabled = false; btn.textContent = '▶ <?php echo esc_js( __( 'Vervang door TA-link', 'tbmm' ) ); ?>'; alert(<?php echo wp_json_encode( __( 'Netwerkfout:', 'tbmm' ) ); ?> + ' ' + err); });
 				});

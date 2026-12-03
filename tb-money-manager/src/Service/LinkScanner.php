@@ -69,7 +69,7 @@ class LinkScanner {
 			return 0;
 		}
 
-		$response = wp_remote_get( $url, [
+		$response = wp_safe_remote_get( $url, [
 			'timeout'     => 10,
 			'redirection' => 5,
 		] );

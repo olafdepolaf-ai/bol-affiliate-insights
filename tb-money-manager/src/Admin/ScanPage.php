@@ -34,7 +34,7 @@ class ScanPage {
 			$update_notice   = '<div class="notice notice-success"><p>' . esc_html__( 'Cache gewist. WordPress controleert nu op updates.', 'tbmm' ) . '</p></div>';
 		}
 
-		$current_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'bol';
+		$current_tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'bol';
 		$page_url    = admin_url( 'admin.php?page=tb-money-manager' );
 
 		$main_tabs = array(

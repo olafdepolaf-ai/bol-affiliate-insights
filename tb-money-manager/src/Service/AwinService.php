@@ -47,12 +47,19 @@ class AwinService {
 	 * @return array|WP_Error
 	 */
 	public function get_year_transactions( int $year ) {
+		if ( $year < 2017 || $year > (int) gmdate( 'Y' ) ) {
+			return new \WP_Error( 'invalid_year', __( 'Ongeldig jaar voor Awin-transacties.', 'tbmm' ) );
+		}
 		$current_year  = (int) gmdate( 'Y' );
 		$current_month = (int) gmdate( 'n' );
 		$last_month    = ( $year === $current_year ) ? $current_month : 12;
+		$started_at    = microtime( true );
 
 		$all = [];
 		for ( $m = 1; $m <= $last_month; $m++ ) {
+			if ( microtime( true ) - $started_at > 15 ) {
+				return new \WP_Error( 'awin_batch_pending', __( 'Awin-data wordt per maand opgeslagen. Vernieuw de pagina om de resterende maanden op te halen.', 'tbmm' ) );
+			}
 			$result = $this->get_month_transactions( $year, $m );
 			if ( is_wp_error( $result ) ) {
 				return $result;
@@ -191,7 +198,8 @@ class AwinService {
 		}
 
 		$response = wp_remote_get( $url, [
-			'timeout' => 20,
+			'timeout' => 12,
+			'redirection' => 0,
 			'headers' => [
 				'Authorization' => 'Bearer ' . $token,
 				'Accept'        => 'application/json',

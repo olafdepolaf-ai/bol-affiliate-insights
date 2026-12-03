@@ -58,7 +58,7 @@ class AjaxHandlerService {
 		$this->authorize( 'tbmm_run_scan_nonce' );
 
 		$link_id  = isset( $_POST['link_id'] ) ? (int) $_POST['link_id'] : 0;
-		$link_url = isset( $_POST['link_url'] ) ? esc_url_raw( wp_unslash( $_POST['link_url'] ) ) : '';
+		$link_url = isset( $_POST['link_url'] ) && is_string( $_POST['link_url'] ) ? esc_url_raw( wp_unslash( $_POST['link_url'] ) ) : '';
 
 		if ( ! $link_id || ! $link_url || ! wp_http_validate_url( $link_url ) ) {
 			wp_send_json_error( [ 'message' => 'Ongeldige parameters.' ] );
@@ -80,7 +80,7 @@ class AjaxHandlerService {
 	public function handle_orphan_batch(): void {
 		$this->authorize( 'tbmm_orphan_nonce' );
 
-		$offset = isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;
+		$offset = isset( $_POST['offset'] ) ? min( 1000000, max( 0, (int) $_POST['offset'] ) ) : 0;
 		$limit  = isset( $_POST['limit'] )  ? (int) $_POST['limit']  : 15;
 		$limit  = min( max( $limit, 1 ), 50 );
 
@@ -93,7 +93,10 @@ class AjaxHandlerService {
 	public function handle_orphan_save(): void {
 		$this->authorize( 'tbmm_orphan_nonce' );
 
-		$raw     = isset( $_POST['results'] ) ? wp_unslash( $_POST['results'] ) : '[]';
+		$raw     = isset( $_POST['results'] ) && is_string( $_POST['results'] ) ? wp_unslash( $_POST['results'] ) : '[]';
+		if ( strlen( $raw ) > 10 * 1024 * 1024 ) {
+			wp_send_json_error( [ 'message' => __( 'Te veel scanresultaten voor één verzoek.', 'tbmm' ) ], 413 );
+		}
 		$results = json_decode( $raw, true );
 
 		if ( ! is_array( $results ) ) {
@@ -101,6 +104,9 @@ class AjaxHandlerService {
 		}
 
 		$scanned_at = $this->scan_cache->save( 'orphaned_aanbeveling', $results );
+		if ( is_wp_error( $scanned_at ) ) {
+			wp_send_json_error( [ 'message' => $scanned_at->get_error_message() ], 500 );
+		}
 
 		wp_send_json_success( [ 'scanned_at' => $scanned_at ] );
 	}
@@ -108,7 +114,7 @@ class AjaxHandlerService {
 	public function handle_orphan_find_articles(): void {
 		$this->authorize( 'tbmm_orphan_nonce' );
 
-		$slug = isset( $_POST['slug'] ) ? sanitize_title( wp_unslash( $_POST['slug'] ) ) : '';
+		$slug = isset( $_POST['slug'] ) && is_string( $_POST['slug'] ) ? sanitize_title( wp_unslash( $_POST['slug'] ) ) : '';
 
 		if ( empty( $slug ) ) {
 			wp_send_json_error( [ 'message' => 'Ongeldige slug.' ] );
@@ -129,7 +135,7 @@ class AjaxHandlerService {
 		$page        = isset( $_POST['page'] )        ? (int) $_POST['page']                                        : 1;
 
 		$per_page = in_array( $per_page, [ 10, 25, 50, 100, 500 ], true ) ? $per_page : 25;
-		$page     = max( 1, $page );
+		$page     = min( 1000, max( 1, $page ) );
 		$offset   = ( $page - 1 ) * $per_page;
 
 		$site_id = $this->tt_service->get_primary_site_id();
@@ -257,11 +263,14 @@ class AjaxHandlerService {
 	 * @return mixed[]
 	 */
 	private function filter_raw_by_search( array $raw, string $search ): array {
-		$term = mb_strtolower( $search );
+		$term = $this->lowercase( $search );
 		return array_values( array_filter( $raw, function( $item ) use ( $term ): bool {
+			if ( ! is_array( $item ) && ! is_object( $item ) ) {
+				return false;
+			}
 			$p    = is_object( $item ) ? $item : (object) $item;
-			$name = mb_strtolower( (string) ( $p->name ?? $p->Name ?? '' ) );
-			$desc = mb_strtolower( (string) ( $p->description ?? $p->Description ?? '' ) );
+			$name = $this->lowercase( $this->text_value( $p->name ?? $p->Name ?? '' ) );
+			$desc = $this->lowercase( $this->text_value( $p->description ?? $p->Description ?? '' ) );
 			return str_contains( $name, $term ) || str_contains( $desc, $term );
 		} ) );
 	}
@@ -277,7 +286,7 @@ class AjaxHandlerService {
 		if ( $search === '' ) {
 			return $products;
 		}
-		$term = mb_strtolower( $search );
+		$term = $this->lowercase( $search );
 
 		usort( $products, function( array $a, array $b ) use ( $term ): int {
 			return $this->relevance_score( $b, $term ) - $this->relevance_score( $a, $term );
@@ -287,12 +296,20 @@ class AjaxHandlerService {
 	}
 
 	private function relevance_score( array $product, string $term ): int {
-		$name = mb_strtolower( $product['name'] );
+		$name = $this->lowercase( $product['name'] );
 		if ( $name === $term )                           return 4;
 		if ( str_starts_with( $name, $term . ' ' ) )    return 3;
 		if ( str_contains( $name, ' ' . $term . ' ' ) ) return 2;
 		if ( str_contains( $name, $term ) )              return 1;
 		return 0;
+	}
+
+	private function lowercase( string $value ): string {
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $value, 'UTF-8' ) : strtolower( $value );
+	}
+
+	private function text_value( mixed $value ): string {
+		return is_scalar( $value ) ? (string) $value : '';
 	}
 
 	/**
@@ -306,13 +323,16 @@ class AjaxHandlerService {
 
 		$all_types    = array_keys( UnmanagedLinkScanner::TYPES );
 		$raw_types    = isset( $_POST['types'] ) && is_array( $_POST['types'] ) ? $_POST['types'] : $all_types;
-		$active_types = array_values( array_intersect( array_map( 'sanitize_key', $raw_types ), $all_types ) );
+		$active_types = array_values( array_intersect( array_map( 'sanitize_key', array_filter( $raw_types, 'is_string' ) ), $all_types ) );
 
 		if ( empty( $active_types ) ) {
 			wp_send_json_error( [ 'message' => 'Geen geldige patronen geselecteerd.' ] );
 		}
 
 		$total_posts = $this->unmanaged_scanner->scan_init( $active_types );
+		if ( is_wp_error( $total_posts ) ) {
+			wp_send_json_error( [ 'message' => $total_posts->get_error_message() ], 500 );
+		}
 
 		wp_send_json_success( [
 			'total_posts'  => $total_posts,
@@ -323,15 +343,18 @@ class AjaxHandlerService {
 	public function handle_unmanaged_batch(): void {
 		$this->authorize( 'tbmm_unmanaged_nonce' );
 
-		$offset = isset( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;
+		$offset = isset( $_POST['offset'] ) ? min( 1000000, max( 0, (int) $_POST['offset'] ) ) : 0;
 		$limit  = isset( $_POST['limit'] )  ? (int) $_POST['limit']  : 15;
 		$limit  = min( max( $limit, 1 ), 50 );
 
 		$all_types    = array_keys( UnmanagedLinkScanner::TYPES );
 		$raw_types    = isset( $_POST['types'] ) && is_array( $_POST['types'] ) ? $_POST['types'] : $all_types;
-		$active_types = array_values( array_intersect( array_map( 'sanitize_key', $raw_types ), $all_types ) );
+		$active_types = array_values( array_intersect( array_map( 'sanitize_key', array_filter( $raw_types, 'is_string' ) ), $all_types ) );
 
 		$found = $this->unmanaged_scanner->scan_batch( $offset, $limit, $active_types );
+		if ( is_wp_error( $found ) ) {
+			wp_send_json_error( [ 'message' => $found->get_error_message() ], 500 );
+		}
 
 		wp_send_json_success( [ 'found' => $found ] );
 	}
@@ -356,25 +379,28 @@ class AjaxHandlerService {
 	private function normalize_products( array $raw ): array {
 		$products = [];
 		foreach ( $raw as $item ) {
+			if ( ! is_array( $item ) && ! is_object( $item ) ) {
+				continue;
+			}
 			$p     = is_object( $item ) ? $item : (object) $item;
-			$image = (string) (
+			$image = $this->text_value(
 				$p->imageURL ?? $p->imageUrl ?? $p->image_url ?? $p->image ?? $p->imageSmallURL ?? $p->imageSmallUrl ?? ''
 			);
-			$url       = (string) ( $p->URL ?? $p->url ?? $p->productURL ?? '' );
+			$url       = $this->text_value( $p->URL ?? $p->url ?? $p->productURL ?? '' );
 			$price_raw = $p->price ?? $p->Price ?? null;
-			$price     = $price_raw !== null ? number_format( (float) $price_raw, 2, ',', '.' ) : '';
-			$desc      = (string) ( $p->description ?? $p->Description ?? '' );
+			$price     = is_numeric( $price_raw ) ? number_format( (float) $price_raw, 2, ',', '.' ) : '';
+			$desc      = $this->text_value( $p->description ?? $p->Description ?? '' );
 			if ( strlen( $desc ) > 200 ) {
 				$desc = substr( $desc, 0, 197 ) . '...';
 			}
 			$products[] = [
-				'name'      => (string) ( $p->name ?? $p->Name ?? '' ),
+				'name'      => $this->text_value( $p->name ?? $p->Name ?? '' ),
 				'desc'      => $desc,
 				'price'     => $price,
 				'image'     => $image,
 				'url'       => $url,
-				'category'  => (string) ( $p->categoryName ?? $p->category ?? '' ),
-				'ean'       => (string) ( $p->EAN ?? $p->ean ?? '' ),
+				'category'  => $this->text_value( $p->categoryName ?? $p->category ?? '' ),
+				'ean'       => $this->text_value( $p->EAN ?? $p->ean ?? '' ),
 				'feed_name' => '',
 			];
 		}

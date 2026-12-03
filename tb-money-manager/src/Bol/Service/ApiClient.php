@@ -35,6 +35,7 @@ class ApiClient {
 				'Authorization' => 'Bearer ' . $token,
 			),
 			'timeout' => 30,
+			'redirection' => 0,
 		);
 
 		if ( ! empty( $args ) ) {

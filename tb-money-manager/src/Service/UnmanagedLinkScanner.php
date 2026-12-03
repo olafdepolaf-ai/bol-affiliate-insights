@@ -19,11 +19,13 @@ class UnmanagedLinkScanner {
 		'amazon_direct'   => 'Amazon (geen affiliate tag!) ⚠',
 	);
 
-	public function scan_init( array $active_types ): int {
+	public function scan_init( array $active_types ): int|\WP_Error {
 		global $wpdb;
 		$table = $wpdb->prefix . self::TABLE;
 
-		$wpdb->query( "TRUNCATE TABLE {$table}" );
+		if ( false === $wpdb->query( "TRUNCATE TABLE {$table}" ) ) {
+			return new \WP_Error( 'scan_table_error', __( 'Scantabel kon niet worden leeggemaakt.', 'tbmm' ) );
+		}
 
 		$ta_index = $this->build_ta_index();
 		set_transient( 'tbmm_unmanaged_ta_index',    $ta_index,    600 );
@@ -35,7 +37,7 @@ class UnmanagedLinkScanner {
 		);
 	}
 
-	public function scan_batch( int $offset, int $limit, array $active_types ): int {
+	public function scan_batch( int $offset, int $limit, array $active_types ): int|\WP_Error {
 		global $wpdb;
 		$table = $wpdb->prefix . self::TABLE;
 
@@ -68,7 +70,7 @@ class UnmanagedLinkScanner {
 				}
 				$ta_match = $this->find_ta_match( $link['url'], $ta_index );
 
-				$wpdb->insert(
+				$inserted = $wpdb->insert(
 					$table,
 					array(
 						'post_id'         => (int) $post->ID,
@@ -83,6 +85,9 @@ class UnmanagedLinkScanner {
 					),
 					array( '%d', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s' )
 				);
+				if ( false === $inserted ) {
+					return new \WP_Error( 'scan_write_error', __( 'Scangegevens konden niet worden opgeslagen.', 'tbmm' ) );
+				}
 				$found++;
 			}
 		}

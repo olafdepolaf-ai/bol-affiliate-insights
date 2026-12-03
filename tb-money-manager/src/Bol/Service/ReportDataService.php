@@ -15,6 +15,11 @@ class ReportDataService {
 	}
 
 	public function get_chart_data( string $metric, string $period, string $granularity, string $site_filter ): array {
+		if ( ! in_array( $metric, [ 'orders', 'clicks', 'revenue', 'commission', 'conversion' ], true )
+			|| ! in_array( $granularity, [ 'auto', 'day', 'week', 'month' ], true ) ) {
+			throw new \InvalidArgumentException( __( 'Ongeldige grafiekparameters.', 'tbmm' ) );
+		}
+
 		list( $start_date, $end_date ) = $this->calculate_date_range( $period );
 		$effective_granularity         = $this->determine_effective_granularity( $granularity, $start_date, $end_date );
 
@@ -27,9 +32,8 @@ class ReportDataService {
 		$response_data                          = $this->fetch_and_process_chart_data( $metric, $start_date, $end_date, $effective_granularity, $site_filter );
 		$response_data['effective_granularity'] = $effective_granularity;
 
-		set_transient( $cache_key, $response_data, 15 * MINUTE_IN_SECONDS );
-
 		$response_data['generated_at'] = current_time( 'Y-m-d H:i' );
+		set_transient( $cache_key, $response_data, 15 * MINUTE_IN_SECONDS );
 
 		return $response_data;
 	}
@@ -40,9 +44,9 @@ class ReportDataService {
 			case 'last_4_weeks':
 				return array( $end_date->modify( '-27 days' ), $end_date );
 			case 'this_year':
-				return array( new \DateTimeImmutable( date( 'Y-01-01' ), wp_timezone() ), new \DateTimeImmutable( 'today', wp_timezone() ) );
+				return array( new \DateTimeImmutable( $end_date->format( 'Y' ) . '-01-01', wp_timezone() ), new \DateTimeImmutable( 'today', wp_timezone() ) );
 			case 'last_year':
-				$last_year = (int) date( 'Y' ) - 1;
+				$last_year = (int) $end_date->format( 'Y' ) - 1;
 				return array( new \DateTimeImmutable( $last_year . '-01-01', wp_timezone() ), new \DateTimeImmutable( $last_year . '-12-31', wp_timezone() ) );
 			case 'this_month':
 				return array( new \DateTimeImmutable( 'first day of this month', wp_timezone() ), new \DateTimeImmutable( 'today', wp_timezone() ) );
@@ -90,7 +94,7 @@ class ReportDataService {
 		if ( is_wp_error( $response ) ) {
 			throw new \Exception( 'Error fetching API data: ' . $response->get_error_message() );
 		}
-		if ( ! isset( $response['items'] ) ) {
+		if ( ! isset( $response['items'] ) || ! is_array( $response['items'] ) ) {
 			throw new \Exception( 'API response is not in the expected format.' );
 		}
 
@@ -119,15 +123,17 @@ class ReportDataService {
 					$current_date = $current_date->add( new \DateInterval( 'P1D' ) );
 					break;
 				case 'week':
-					$key          = $current_date->format( 'Y-W' );
+					$key          = $current_date->format( 'o-W' );
 					$label        = 'Week ' . $current_date->format( 'W' );
-					$current_date = $current_date->add( new \DateInterval( 'P1W' ) );
+					$current_date = $current_date->modify( 'next monday' );
 					break;
 				case 'month':
 					$key          = $current_date->format( 'Y-m' );
 					$label        = $current_date->format( 'M Y' );
-					$current_date = $current_date->add( new \DateInterval( 'P1M' ) );
+					$current_date = $current_date->modify( 'first day of next month' );
 					break;
+				default:
+					throw new \InvalidArgumentException( __( 'Ongeldige grafiekgranulariteit.', 'tbmm' ) );
 			}
 			$aggregated_data[ $key ] = array( 'label' => $label, 'value' => 0, 'clicks' => 0, 'orders' => 0 );
 		}
@@ -138,9 +144,17 @@ class ReportDataService {
 		$aggregated_data = $this->initialize_aggregated_data( $granularity, $start_date, $end_date );
 
 		foreach ( $items as $item ) {
-			$item_date = new \DateTimeImmutable( $item[ $date_key ], wp_timezone() );
+			if ( ! is_array( $item ) || empty( $item[ $date_key ] ) || ! is_string( $item[ $date_key ] ) ) {
+				continue;
+			}
+			try {
+				$item_date = new \DateTimeImmutable( $item[ $date_key ], wp_timezone() );
+			} catch ( \Exception $e ) {
+				continue;
+			}
 
-			if ( $item_date < $start_date || $item_date > $end_date ) {
+			if ( $item_date->format( 'Y-m-d' ) < $start_date->format( 'Y-m-d' )
+				|| $item_date->format( 'Y-m-d' ) > $end_date->format( 'Y-m-d' ) ) {
 				continue;
 			}
 
@@ -150,7 +164,7 @@ class ReportDataService {
 					$key = $item_date->format( 'Y-m-d' );
 					break;
 				case 'week':
-					$key = $item_date->format( 'Y-W' );
+					$key = $item_date->format( 'o-W' );
 					break;
 				case 'month':
 					$key = $item_date->format( 'Y-m' );

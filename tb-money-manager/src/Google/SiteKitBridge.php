@@ -35,7 +35,7 @@ class SiteKitBridge {
 			$modules = $this->make_modules();
 			return $modules->is_module_active( $slug )
 				&& $modules->get_module( $slug )->is_connected();
-		} catch ( \Exception $e ) {
+		} catch ( \Throwable $e ) {
 			return false;
 		}
 	}
@@ -76,7 +76,7 @@ class SiteKitBridge {
 				'dimensions' => array( 'page' ),
 				'limit'      => $limit,
 			) );
-		} catch ( \Exception $e ) {
+		} catch ( \Throwable $e ) {
 			return new \WP_Error( 'tbmm_sitekit_gsc', $e->getMessage() );
 		}
 
@@ -114,7 +114,7 @@ class SiteKitBridge {
 				'metrics'    => array( 'ESTIMATED_EARNINGS' ),
 				'dimensions' => array( 'DATE' ),
 			) );
-		} catch ( \Exception $e ) {
+		} catch ( \Throwable $e ) {
 			return new \WP_Error( 'tbmm_sitekit_adsense', $e->getMessage() );
 		}
 

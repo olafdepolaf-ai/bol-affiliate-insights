@@ -72,6 +72,7 @@ class AjaxHandlerService {
 					'Authorization' => 'Basic ' . base64_encode( $client_id . ':' . $client_secret ),
 				),
 				'timeout' => 20,
+				'redirection' => 0,
 			)
 		);
 
@@ -96,10 +97,10 @@ class AjaxHandlerService {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( [ 'message' => 'Insufficient permissions.' ] );
 		}
-		$metric      = isset( $_POST['metric'] )      ? sanitize_key( $_POST['metric'] )      : 'orders';
-		$period      = isset( $_POST['period'] )      ? sanitize_key( $_POST['period'] )      : 'last_4_weeks';
-		$granularity = isset( $_POST['granularity'] ) ? sanitize_key( $_POST['granularity'] ) : 'auto';
-		$site_filter = isset( $_POST['site'] )        ? sanitize_key( $_POST['site'] )        : 'all_sites';
+		$metric      = isset( $_POST['metric'] ) && is_string( $_POST['metric'] ) ? sanitize_key( $_POST['metric'] ) : 'orders';
+		$period      = isset( $_POST['period'] ) && is_string( $_POST['period'] ) ? sanitize_key( $_POST['period'] ) : 'last_4_weeks';
+		$granularity = isset( $_POST['granularity'] ) && is_string( $_POST['granularity'] ) ? sanitize_key( $_POST['granularity'] ) : 'auto';
+		$site_filter = isset( $_POST['site'] ) && is_string( $_POST['site'] ) ? sanitize_key( $_POST['site'] ) : 'all_sites';
 
 		try {
 			$response_data = $this->report_data_service->get_chart_data( $metric, $period, $granularity, $site_filter );
@@ -153,12 +154,18 @@ class AjaxHandlerService {
 
 		check_ajax_referer( 'tbmm_bol_csv_export', '_nonce' );
 
-		$type       = isset( $_GET['type'] )  ? sanitize_key( $_GET['type'] )                : '';
+		$type       = isset( $_GET['type'] ) && is_string( $_GET['type'] ) ? sanitize_key( $_GET['type'] ) : '';
 		$start_date = isset( $_GET['start'] ) ? sanitize_text_field( $_GET['start'] )        : '';
 		$end_date   = isset( $_GET['end'] )   ? sanitize_text_field( $_GET['end'] )          : '';
 
 		if ( ! $type || ! $start_date || ! $end_date ) {
 			wp_die( 'Ongeldige parameters.', 400 );
+		}
+		$start = \DateTimeImmutable::createFromFormat( '!Y-m-d', $start_date );
+		$end   = \DateTimeImmutable::createFromFormat( '!Y-m-d', $end_date );
+		if ( ! $start || ! $end || $start->format( 'Y-m-d' ) !== $start_date
+			|| $end->format( 'Y-m-d' ) !== $end_date || $start > $end ) {
+			wp_die( __( 'Ongeldig datumbereik.', 'tbmm' ), '', [ 'response' => 400 ] );
 		}
 
 		$allowed_types = array( 'orders', 'commission-revenue', 'promotion-methods' );
@@ -235,6 +242,9 @@ class AjaxHandlerService {
 		header( 'Expires: 0' );
 
 		$out = fopen( 'php://output', 'w' );
+		if ( false === $out ) {
+			wp_die( __( 'CSV-uitvoer kon niet worden geopend.', 'tbmm' ), '', [ 'response' => 500 ] );
+		}
 
 		// UTF-8 BOM zodat Excel correct opent
 		fputs( $out, "\xEF\xBB\xBF" );
@@ -243,14 +253,30 @@ class AjaxHandlerService {
 		fputcsv( $out, array_values( $columns ), ';' );
 
 		foreach ( $response['items'] as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
 			$row = array();
 			foreach ( array_keys( $columns ) as $key ) {
-				$row[] = $item[ $key ] ?? '';
+				$row[] = $this->csv_cell( $item[ $key ] ?? '' );
 			}
 			fputcsv( $out, $row, ';' );
 		}
 
 		fclose( $out );
 		exit;
+	}
+
+	private function csv_cell( mixed $value ): string {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+		$cell = (string) $value;
+		// Spreadsheetprogramma's behandelen deze prefixen als formules.
+		if ( preg_match( '/^[\s\x00-\x1F]*[=+@-]/', $cell )
+			&& ! preg_match( '/^-\d+(?:[.,]\d+)?$/', $cell ) ) {
+			return "'" . $cell;
+		}
+		return $cell;
 	}
 }
