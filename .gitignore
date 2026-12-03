@@ -3,6 +3,8 @@ dist/
 *.zip
 tools/*
 !tools/README.md
+# Privé-overdracht voor Mathieu; blijft lokaal, ook als de tools-regel verandert.
+tools/MATHIEU-OVERDRACHT.md
 
 # Lokale AI-assistentbestanden — niet committen
 CLAUDE.md

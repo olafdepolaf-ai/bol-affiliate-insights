@@ -9,6 +9,7 @@ Een WordPress-plugin voor [tuinenbalkon.nl](https://www.tuinenbalkon.nl) die aff
 - **Vereisten:** PHP 8.0 of nieuwer (de plugin gebruikt union types en `mixed`). De exacte WordPress-minimumversie is niet vastgesteld; test de plugin op de WordPress-versie die op de site draait.
 - **Open werk:** zie [ROADMAP.md](ROADMAP.md). Daar staat ook wat nog gevalideerd moet worden.
 - **Werkwijze voor bijdragers en AI-assistenten:** zie [AGENTS.md](AGENTS.md). Maak een branch en een pull request; voer geen release uit vanuit een werkbranch.
+- **Lokale context voor Mathieu:** vraag de repo-beheerder bij de start om `tools/MATHIEU-OVERDRACHT.md` en de benodigde losse tools. Die bestanden zijn bewust genegeerd en staan niet op GitHub.
 - **Bronnen:** credentials horen in WordPress-instellingen, niet in Git. `sitekit plugin/` is een lokale, genegeerde referentiekopie en hoort niet bij de plugin of release.
 
 ---
