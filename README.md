@@ -1,6 +1,6 @@
 # TB Money Manager
 
-[English](#english) · [Nederlands](#nederlands)
+**[Nederlandstalige README: klik hier](#nederlands)**
 
 ## English
 

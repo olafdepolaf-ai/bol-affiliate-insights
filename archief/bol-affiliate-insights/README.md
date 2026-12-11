@@ -1,6 +1,6 @@
 # Archived Bol Affiliate Insights plugin
 
-[English](#english) · [Nederlands](#nederlands)
+**[Nederlandstalige README: klik hier](#nederlands)**
 
 ## English
 
