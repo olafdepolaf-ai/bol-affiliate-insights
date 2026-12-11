@@ -1,5 +1,110 @@
 # TB Money Manager
 
+[English](#english) · [Nederlands](#nederlands)
+
+## English
+
+A WordPress plugin for [tuinenbalkon.nl](https://www.tuinenbalkon.nl) that brings together affiliate revenue from Bol.com, TradeTracker and Awin, and connects affiliate link management to ThirstyAffiliates. Developed with AI assistance; contributors review the changes.
+
+### Start here as a developer
+
+- **Active code:** `tb-money-manager/`. Start with `tb-money-manager.php` and `src/Plugin.php`. The admin screens are in `src/Admin/`, network and scanning logic in `src/Service/`, Bol.com integration in `src/Bol/`, and the Site Kit bridge in `src/Google/SiteKitBridge.php`.
+- **Status:** As of 3 December 2026, version 0.3.7 includes security and reliability improvements. The code was statically checked against WordPress 7.1.5, but it has not been tested on a running WordPress installation. WordPress 7.2 was a release candidate at that date.
+- **Requirements:** PHP 8.0 or later. A minimum WordPress version has not been established; test against the version used by the site.
+- **Open work:** See [ROADMAP.md](ROADMAP.md), including items still to validate.
+- **Contributing:** See [AGENTS.md](AGENTS.md). Olaf and Mathieu each work on a branch and open a pull request to `main`. The author may merge their own PR after checking it; another review is optional.
+- **Local handover for Mathieu:** Ask the repository owner for `tools/MATHIEU-OVERDRACHT.md` and the relevant local tools when starting work. These are deliberately excluded from GitHub.
+- **Secrets and local references:** Enter credentials in WordPress settings, never in Git. `sitekit plugin/` is an ignored local reference copy and is not part of this plugin or its release.
+
+### Features
+
+| Integration | Available views and tools |
+| --- | --- |
+| Bol.com | Dashboard with orders, clicks, revenue, commission, conversion, balance and charts; order and commission reports; promotion-method matching; link analysis; a view of destination URLs; product-search link generator. |
+| TradeTracker | Annual sales and click reports, payout information, cached report views, product-feed search and browsing, and active campaigns. Click data has a 24-hour cache with manual refresh. |
+| Awin | Annual transaction and commission dashboard, charts, API settings and connection test. |
+| Google | Search Console and AdSense through a Site Kit bridge; a view of pages with few affiliate links. |
+| ThirstyAffiliates | 404 recommendations from Redirection, orphaned `/aanbeveling/` links, HTTP error scans of destination URLs, and unmanaged affiliate links in content. |
+| Settings | Credentials, site settings, cache and debug options for the supported affiliate networks. |
+
+### Repository layout
+
+```text
+tb-money-manager/             # Active WordPress plugin
+  tb-money-manager.php        # Entry point, autoloader and constants
+  release.sh                  # Prepare and publish a release
+  assets/                     # Admin JavaScript and CSS
+  src/Plugin.php              # Wires the plugin services together
+  src/Installer.php           # Activation and uninstall hooks
+  src/UpdateChecker.php       # Updates from GitHub Releases
+  src/Admin/                  # Admin screens, tabs and AJAX handlers
+  src/Service/                # Network integrations and link scanners
+  src/Bol/                    # Bol.com API, reports and settings
+  src/Google/SiteKitBridge.php # Site Kit integration
+tools/                        # Public note; local tools are excluded
+archief/bol-affiliate-insights/ # Archived standalone plugin
+AGENTS.md                     # Contributor and AI-assistant guidance
+ROADMAP.md                    # Current status and open work
+```
+
+### Installation and updates
+
+WordPress checks for updates from GitHub Releases within six hours. To check manually, use **TB Money Manager → ↻ Controleer op updates** in the WordPress admin area.
+
+To install manually:
+
+1. Download the ZIP file from the latest GitHub Release.
+2. In WordPress, go to **Plugins → Add New Plugin → Upload Plugin**.
+3. Activate the plugin.
+4. Open **TB Money Manager → Instellingen** to enter API credentials.
+
+### Contributing and releasing
+
+Make changes on your own branch, push it, and open a PR to `main`. Describe the change and how you checked it. Do not push ordinary changes directly to `main`. Either contributor may publish a WordPress release; coordinate who handles each version.
+
+To prepare a release on a clean working branch:
+
+```bash
+bash tb-money-manager/release.sh prepare patch
+```
+
+The script increments the plugin version and builds `tb-money-manager.zip` from Git-tracked plugin files. Commit the updated plugin header and ZIP on your branch, open a PR, and merge it after checking.
+
+Then update a clean `main` and publish:
+
+```bash
+git switch main
+git pull --ff-only origin main
+bash tb-money-manager/release.sh publish
+```
+
+This creates a GitHub tag and Release with the ZIP. A merge to `main` alone does not publish a WordPress update. Before a substantial update, check that a restorable backup of the full WordPress database exists; Git cannot restore database changes.
+
+### Database backups
+
+TB Money Manager creates three tables: `tbmm_awin_cache`, `tbmm_scan_cache` and `tbmm_unmanaged_links`. They mainly hold rebuildable API caches and scan results. Credentials are in WordPress options and affiliate links in ThirstyAffiliates tables. Backing up only the three plugin tables is therefore insufficient. Store backups outside the database, since a copy inside it would be lost with it.
+
+Check the existing Hetzner backups first. If they do not provide a suitable database backup, a daily backup of the **entire WordPress database** retained for 14 days is a reasonable starting point. A weekly backup is useful when kept longer, for example four weeks. Restrict access and test a restore in a test environment. The database size cannot be determined from this repository; measure it through the host or with `wp db size --tables` if WP-CLI is available. See the [WordPress backup and restore guidance](https://developer.wordpress.org/advanced-administration/security/backup/).
+
+### Checks before a release
+
+Run PHP lint on changed PHP files and test the plugin on a current WordPress installation with the PHP, Site Kit, ThirstyAffiliates and Redirection versions actually in use. Check activation, admin tabs, scans, CSV export and data retrieval from Bol.com, TradeTracker and Awin. This repository has no automated WordPress test environment; the static check from 3 December 2026 does not replace a runtime test.
+
+### Creating Bol.com API credentials
+
+1. Sign in at [partner.bol.com](https://partner.bol.com/).
+2. Go to **Account → Open API**.
+3. Select **Toevoegen** and copy the Client ID and Client Secret.
+4. Enter them under **TB Money Manager → Instellingen → Bol.com**.
+
+### License
+
+GPLv2 or later — see [LICENSE](LICENSE).
+
+---
+
+## Nederlands
+
 Een WordPress-plugin voor [tuinenbalkon.nl](https://www.tuinenbalkon.nl) die affiliate inkomsten van Bol.com, TradeTracker en Awin inzichtelijk maakt en affiliate-linkbeheer koppelt aan ThirstyAffiliates. Ontwikkeld met AI-assistentie; wijzigingen worden door de bijdragers beoordeeld.
 
 ## Start hier als ontwikkelaar
